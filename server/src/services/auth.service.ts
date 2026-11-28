@@ -142,9 +142,6 @@ export async function loginUser(email: string, password: string) {
 }
 
 
-
-
-
 export async function resendVerificationCode(email: string) {
   //Find user & What if they don't exist?
   let user = await findUserByEmail(email);

@@ -42,6 +42,7 @@ export default function DashboardShell() {
     <main className="ml-14 mt-2 mr-12">
       <section className="flex items-center justify-between">
         <div className="flex flex-col">
+          {/* Need to change the greetings, Replace Dashboard With User Name */}
           <h1 className="header-text">Dashboard</h1>
           <p className="subheading-text">
             <Greeting />
