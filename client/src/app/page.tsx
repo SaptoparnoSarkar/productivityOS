@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import LandingPage from "@/components/landing/LandingPage";
+
 
 export default function HomePage() {
-    // TODO: A real landing page.
-    redirect("/dashboard")
+    return <LandingPage />
 }
