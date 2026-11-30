@@ -43,7 +43,7 @@ export default function DashboardShell() {
       <section className="flex items-center justify-between">
         <div className="flex flex-col">
           {/* Need to change the greetings, Replace Dashboard With User Name */}
-          <h1 className="header-text">Dashboard</h1>
+          <h1 className="header-text">Hello, SOUL</h1>
           <p className="subheading-text">
             <Greeting />
           </p>
