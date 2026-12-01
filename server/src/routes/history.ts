@@ -8,6 +8,7 @@ import {
 import { formatZodError } from "../utils/zod.utils.js";
 
 export async function historyRoutes(fastify: FastifyInstance) {
+  
   fastify.get("/api/history/day", async (request, reply) => {
     const userId = request.userId;
     const result = dayQuerySchema.safeParse(request.query);
