@@ -9,3 +9,6 @@ devlog.md
 # dependencies
 /node_modules
 
+tests
+
+vitest.config.ts 

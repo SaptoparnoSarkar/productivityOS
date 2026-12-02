@@ -1,6 +1,6 @@
 import { SignupForm } from "@/components/auth/SignupForm"
 import type { Metadata } from "next"
-import { AuthShell } from "@/components/auth/AuthShell"
+import { SignUpShell } from "@/components/auth/SignupShell"
 
 export const metadata: Metadata = {
     title: "Sign Up — ProductivityOS",
@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function SignupPage() {
     return (
-        <AuthShell>
+        <SignUpShell>
             <SignupForm />
-        </AuthShell>
+        </SignUpShell>
     )
 }
 

@@ -1,11 +1,11 @@
-import { AuthShell } from "@/components/auth/AuthShell"
 import { SigninForm } from "@/components/auth/SigninForm"
+import { SigninShell } from "@/components/auth/SigninShell"
 
 export default function SigninPage() {
     return (
-        <AuthShell>
+        <SigninShell>
             <SigninForm />
-        </AuthShell>
+        </SigninShell>
 
     )
 }

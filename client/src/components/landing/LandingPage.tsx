@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BookOpen, Check, Clock, Focus, LayoutDashboard, Orbit, Target, Trophy, Zap } from "lucide-react";
+import { ArrowRight, Check, Focus, Orbit, Target, Trophy, Zap } from "lucide-react";
 import Link from "next/link";
 import { ProductPreview } from "./ProductPreview";
 
@@ -35,7 +35,7 @@ const reveal = {
 };
 
 const stats = [
-    ["12.4k", "focued hours logged"],
+    ["12.4k", "focused hours logged"],
     ["83%", "weekly goal completion"],
     ["28 days", "average active streak"],
     ["4.5/5", "from focused builders"]
@@ -49,13 +49,13 @@ export default function LandingPage() {
         <main className="relative isolate text-white min-h-screen overflow-hidden bg-[#08070d]">
             {/* Header Background */}
             <div className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute left-1/2 top-[-22rem] size-[50rem] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]" />
+                <div className="absolute left-1/2 -top-88 size-200 -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]" />
                 <motion.div
                     animate={reduceMotion ? undefined : { x: [0, 60, 0], y: [0, 35, 0] }}
                     transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute right-[-12rem] top-[28rem] size-[34rem] rounded-full bg-fuchsia-800/10 blur-[140px]"
+                    className="absolute -right-48 top-112 size-136 rounded-full bg-fuchsia-800/10 blur-[140px]"
                 />
-                <div className="absolute inset-x-0 top-0 h-[42rem] bg-[linear-gradient(rgba(255,255,255,0.028)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.028)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+                <div className="absolute inset-x-0 top-0 h-168 bg-[linear-gradient(rgba(255,255,255,0.028)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.028)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
             </div>
             {/* End Header Background */}
 
