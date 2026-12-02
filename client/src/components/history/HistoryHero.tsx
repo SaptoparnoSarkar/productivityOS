@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import MonthSummary from "./MonthSummary";
+import CalendarGrid from "./CalenderGrid";
 
 
 export default function HistoryHero() {
@@ -65,8 +66,9 @@ export default function HistoryHero() {
             </div>
             {loading && <p className="text-slate-400">Loading...</p>}
             {error && <p className="text-red-500">{error}</p>}
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col gap-6">
                 {data && !loading && <MonthSummary summary={data.summary} />}
+                {data && !loading && <CalendarGrid month={month} days={data.days} />}
             </div>
 
         </>

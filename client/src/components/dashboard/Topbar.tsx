@@ -1,6 +1,7 @@
 "use client";
 
 import { signout } from "@/lib/api/auth";
+import { LogOut, Orbit } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -17,27 +18,34 @@ export function Topbar() {
       );
     }
   }
-  return (
-    <header className="flex items-center justify-between gap-4 px-4 py-4 border-b border-gray-600/30 bg-black/30">
-      <input
-        type="text"
-        placeholder="Search for Tasks, Projects  ..."
-        disabled
-        className="topbar-search"
-      />
 
-      {/* Right Cluster */}
-      <div className="topbar-actions">
-        <div className="topbar-user">
-          <span>{ }</span>
-          {/* TODO: Link the session user's name to display on topbar */}
+  return (
+    <header className="sticky top-0 z-30 flex h-17 items-center justify-between border-b border-white/6 bg-[#0a0910]/80 px-5 backdrop-blur-xl sm:px-8">
+      <div className="flex items-center gap-3">
+        <div className="grid size-8 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.035] text-violet-300">
+          <Orbit className="size-4" />
+        </div>
+        <div>
+          <p className="text-sm font-medium text-white/75">Personal workspace</p>
+          <p className="mt-0.5 text-[12px] text-white/25">
+            Your progress, in one place
+          </p>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="hidden items-center gap-2 border-r border-white/[0.07] pr-4 text-[10px] text-white/35 sm:flex">
+          {/* Prop */}
+          <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.55)]" />
+          Synced
         </div>
         <button
           type="button"
-          className="px-2.5 py-2.5 rounded-lg bg-purple-700 hover:bg-purple-800 hover:border-purple-600 text-white cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.035] px-3 py-2 text-xs font-medium text-white/55 transition hover:border-white/[0.14] hover:bg-white/[0.07] hover:text-white cursor-pointer"
           onClick={handleSignout}
         >
-          Logout
+          <LogOut className="size-3.5" />
+          <span className="hidden sm:inline">Sign out</span>
         </button>
       </div>
     </header>
