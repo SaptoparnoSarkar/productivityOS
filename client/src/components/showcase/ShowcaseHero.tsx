@@ -8,6 +8,7 @@ import { fetchTotalSubjectHours } from "@/lib/api/pomodoro";
 import Link from "next/link";
 import { ChevronRight, Medal } from "lucide-react";
 import { GhostCard } from "./GhostCard";
+import EmptyState from "../ui/EmptyState";
 
 
 export default function ShowcaseHero() {
@@ -79,11 +80,18 @@ export default function ShowcaseHero() {
           <h3 className="subheading-text text-xl">Trophy Case</h3>
 
           {(!showcase || showcase.length === 0) ? (
-            <div className="flex flex-col w-full items-center gap-3 justify-center border-2 mt-5 border-dashed border-gray-700 bg-white/5 rounded-2xl h-80">
-              {/* Your empty state HTML from the screenshot */}
-              <p className="text-white font-bold text-4xl">Your trophy case is empty</p>
-              <p className="text-slate-500 font-semibold text-lg">Complete a subject with at least one milestone to promote it here.</p>
-              <Link href={"/dashboard/subjects"} className="p-3 border border-purple-500/40 font-bold text-purple-500 rounded-2xl mt-10 hover:bg-purple-400/20 transition-colors duration-300">Go to Subjects</Link>
+            <div className="mt-5">
+              <EmptyState
+                icon={Medal}
+                eyebrow="The story starts here"
+                title="Your hall of fame is waiting"
+                description="Complete a subject with at least one milestone and its story will be preserved here."
+                actionLabel="Go to subjects"
+                actionHref="/dashboard/subjects"
+                footnote="Every finished chapter deserves a place on the wall."
+                shade="amber"
+                compact
+              />
             </div>
           ) : (
             <div className="w-full relative mt-5">
@@ -133,7 +141,7 @@ export default function ShowcaseHero() {
 
                 <GhostCard />
               </ol>
-              <div className="pointer-events-none absolute left-0 right-2 bottom-[46px] h-px bg-slate-600" /> <ChevronRight className="pointer-events-none absolute right-0 bottom-[46px] translate-y-1/2 h-4 w-4 text-slate-600" />
+              <div className="pointer-events-none absolute left-0 right-2 bottom-11.5 h-px bg-slate-600" /> <ChevronRight className="pointer-events-none absolute right-0 bottom-[46px] translate-y-1/2 h-4 w-4 text-slate-600" />
             </div>
           )}
         </div>

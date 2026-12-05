@@ -16,12 +16,14 @@ import {
   BookOpen,
   Clock,
   Flame,
+  Layers3,
   Trophy,
   UnlinkIcon,
   Zap,
 } from "lucide-react";
 import { Greeting } from "./Greeting";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function DashboardShell() {
   const [metricValue, setMetricValue] = useState<Dashboard>({
@@ -41,8 +43,11 @@ export default function DashboardShell() {
     fetch();
   }, []);
 
+  const reducedMotion = useReducedMotion();
+
   return (
-    <main className="mx-auto w-full max-w-[1600px] px-5 pb-12 pt-8 sm:px-8 lg:px-10">
+
+    <main className="mx-auto w-full lg:max-w-[2300px] px-5 pb-12 pt-8 sm:px-8 lg:px-10">
       {/* Daily Command Center */}
       <section className="relative overflow-hidden rounded-[24px] border border-violet-300/10 bg-[linear-gradient(120deg,rgba(124,58,237,0.15),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-8">
         <div className="absolute -right-16 -top-24 size-72 rounded-full bg-violet-500/10 blur-[80px]" />
@@ -61,19 +66,25 @@ export default function DashboardShell() {
               momentum moving today.
             </p>
           </div>
-
-          <Link
-            href="/dashboard/pomodoro"
-            className="group inline-flex w-fit items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#0a0810] transition hover:-translate-y-0.5 hover:bg-violet-100"
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
           >
-            <span className="grid size-7 place-items-center rounded-lg bg-violet-500/10 text-violet-600">
-              <Clock className="size-3.5" />
-            </span>
-            Start a focus session
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+            <Link
+              href="/dashboard/pomodoro"
+              className="group inline-flex w-fit items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#0a0810] transition hover:-translate-y-0.5 hover:bg-violet-100"
+            >
+              <span className="grid size-7 place-items-center rounded-lg bg-violet-500/10 text-violet-600">
+                <Clock className="size-3.5" />
+              </span>
+              Start a focus session
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
         </div>
+
       </section>
+
       {/* End Daily Command Center */}
 
       {/* Live Metrics */}
@@ -97,18 +108,24 @@ export default function DashboardShell() {
             value={metricValue.metrics.totalSubjects}
             text="Add your first Subject"
             isActive={metricValue.metrics.totalSubjects > 0}
+            Icon={Layers3}
+            tone="violet"
           />
           <MetricCard
             label="Active Milestones"
             value={metricValue.metrics.activeMilestones}
             text="Create your first Milestone"
             isActive={metricValue.metrics.activeMilestones > 0}
+            Icon={AlarmCheck}
+            tone="cyan"
           />
           <MetricCard
             label="Dailies Completed"
             value={metricValue.metrics.completedDailies}
             text="Earn XP by completing dailies"
             isActive={metricValue.metrics.completedDailies > 0}
+            Icon={Flame}
+            tone="emerald"
           />
 
           <MetricCard
@@ -116,6 +133,8 @@ export default function DashboardShell() {
             value={metricValue.metrics.xpToday}
             text="Get to work"
             isActive={metricValue.metrics.xpToday > 0}
+            Icon={Zap}
+            tone="amber"
           />
         </div>
       </section>
@@ -131,26 +150,26 @@ export default function DashboardShell() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <Widget title="Subjects" icon={BookOpen}>
+          <Widget title="Subjects" icon={BookOpen} eyebrow="Areas you are building">
             <SubjectWidget />
           </Widget>
 
-          <Widget title="Recent Milestones" icon={AlarmCheck}>
+          <Widget title="Recent milestones" icon={AlarmCheck} eyebrow="Latest progress markers">
             <UpcomingMilestoneWidget />
           </Widget>
 
-          <Widget title="XP & Rank" icon={Zap}>
+          <Widget title="XP & Rank" icon={Zap} eyebrow="Your growth trajectory">
             <XpRankWidget />
           </Widget>
 
-          <Widget title="Active Weakness" icon={UnlinkIcon}>
+          <Widget title="Active Weakness" icon={UnlinkIcon} eyebrow="What are you improving">
             <WeaknessWidget />
           </Widget>
 
-          <Widget title="Pomodoro" icon={Clock}>
+          <Widget title="Pomodoro" icon={Clock} eyebrow="Protect your attention">
             <PomodoroWidget />
           </Widget>
-          <Widget title="Hall of Fame" icon={Trophy}>
+          <Widget title="Hall of Fame" icon={Trophy} eyebrow="Wins worth remembering">
             <ShowcaseWidget />
           </Widget>
         </div>

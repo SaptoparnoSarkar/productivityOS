@@ -1,9 +1,5 @@
 import { format, getDay, parseISO } from "date-fns";
 
-// INTENT: all date maths for History.
-// Day = "yyyy-MM-dd", month = "yyyy-MM"
-
-// Default to UTC midnight to avoid timezone surprises
 export function todayKey(now: Date = new Date()): string {
   return format(now, "yyyy-MM-dd");
 }
@@ -14,7 +10,7 @@ export function shiftMonth(month: string, delta: number): string {
   return format(date, "yyyy-MM");
 }
 
-// To start in the right column for the calendar
+// Which week column does the 1st of the month go in
 export function leadingBlanks(month: string): number {
   const firstDay = parseISO(`${month}-01`);
   return (getDay(firstDay) + 6) % 7;
@@ -25,6 +21,7 @@ export function leadingBlanks(month: string): number {
 //     return date > today;
 // }
 
+// returns eg: December 2026
 export function monthLabel(month: string): string {
   return format(parseISO(`${month}-01`), "MMMM yyyy");
 }

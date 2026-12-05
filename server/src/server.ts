@@ -26,7 +26,7 @@ import { historyRoutes } from "./routes/history.js";
 const fastify = Fastify({ logger: true });
 
 const port = Number(process.env.PORT) || 4000;
-const host = '0.0.0.0';
+const host = "0.0.0.0";
 
 const start = async () => {
   try {
@@ -40,9 +40,12 @@ const start = async () => {
 
     //Register Cors
     await fastify.register(fastifyCors, {
-      origin: ["https://productivity-os-gilt.vercel.app", "http://localhost:3000"],
+      origin: [
+        "https://productivity-os-gilt.vercel.app",
+        "http://localhost:3000",
+      ],
       credentials: true,
-      methods: ["GET", "POST", "PATCH", "DELETE"],
+      methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     });
 
     //Register Cookie Plugin

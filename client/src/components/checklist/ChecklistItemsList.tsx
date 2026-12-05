@@ -8,9 +8,9 @@ import {
   updateChecklistItem,
 } from "@/lib/api/checklistItems";
 import { ChecklistItem } from "@/types/checklistItem";
-import { Pencil, Trash } from "lucide-react";
+import { Check, Pencil, Plus, Trash } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Progress } from "../ui/progress";
+import { motion } from 'framer-motion';
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -142,98 +142,125 @@ export default function ChecklistItemsList({ milestoneId }: Props) {
   if (error) return <div className="text-red-500">{error}</div>;
 
   return (
-    <section className="w-280 max-w-6xl">
+    <section className="w-full">
 
-      {editingTarget && (
-        <div className="relative">
-          <div className="flex gap-2 w-full items-center justify-end absolute bottom-0.5 right-2 z-10">
-
-            <input type="number" min={1} max={100} value={targetInput} onChange={(e) => setTargetInput(Number(e.target.value))} className="w-48 p-1 border border-zinc-700 rounded-lg focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-zinc-100 cursor-pointer" />
-            <button type="button" onClick={handleSaveTarget} className="bg-blue-500/80 p-1 px-2 border border-zinc-700 rounded-lg hover:bg-blue-500 transition duration-200 cursor-pointer text-zinc-100">Save</button>
-            <button type="button" onClick={() => setEditingTarget(false)} className="bg-zinc-700/30 p-1 px-2 border border-zinc-700 rounded-lg hover:bg-zinc-600/40 transition duration-200 cursor-pointer text-zinc-100">Cancel</button>
-
-            {inputError && <div className="text-red-500 absolute top-10">{inputError}</div>}
-
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Progress</p>
+          <div className="mt-3 flex items-baseline gap-3">
+            <span className="text-7xl font-semibold tabular-nums tracking-tight text-white">{doneCount}</span>
+            <span className="text-3xl font-medium tabular-nums text-slate-600">/ {target}</span>
           </div>
+          <p className="mt-2 text-sm text-slate-500">items completed</p>
+        </div>
 
-        </div>
-      )}
-      <div className="flex flex-col">
-        <div className="flex justify-between">
-          <span>{doneCount} / {target} done {isComplete && "✅"}</span>
-          <button type="button" onClick={() => { setEditingTarget(true); setTargetInput(target || 1); }} disabled={editingTarget} className="cursor-pointer flex gap-2 items-center text-slate-500 hover:text-white transition duration-200 disabled:opacity-0 disabled:cursor-default">{`Target ${target}`}<Pencil size={20} /></button>
-        </div>
-        <div className="mt-2">
-          <Progress value={progressPercent} className="w-full" />
+        <div className="flex flex-col items-end gap-3">
+          <span className={cn("rounded-full px-3 py-1 text-sm font-semibold tabular-nums", isComplete ? "bg-emerald-400/10 text-emerald-300" : "bg-white/[0.06] text-slate-300")}>
+            {isComplete ? "Complete" : `${progressPercent}%`}
+          </span>
+          {!editingTarget && (
+            <button type="button" onClick={() => { setEditingTarget(true); setTargetInput(target || 1); }} className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-slate-500 transition hover:text-white">
+              <Pencil className="size-3.5" /> Edit target
+            </button>
+          )}
         </div>
       </div>
 
+      {editingTarget && (
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/3 p-4">
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+            <input type="number" min={1} max={100} value={targetInput} aria-label="Target count" onChange={(e) => setTargetInput(Number(e.target.value))} className="h-11 rounded-xl border border-white/10 bg-white/[0.035] px-3 text-white outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/10" />
+            <button type="button" onClick={handleSaveTarget} className="h-11 cursor-pointer rounded-xl bg-amber-500 px-5 text-sm font-semibold text-white transition hover:bg-amber-400">Save</button>
+            <button type="button" onClick={() => setEditingTarget(false)} className="h-11 cursor-pointer rounded-xl border border-white/10 bg-white/4 px-5 text-sm text-slate-300 transition hover:bg-white/[0.08]">Cancel</button>
+          </div>
+          {inputError && <p className="mt-3 text-sm text-red-400">{inputError}</p>}
+        </div>
+      )}
+
+      <div className="mt-8 h-3 overflow-hidden rounded-full bg-white/[0.07]">
+        <motion.div
+          className={cn("h-full rounded-full", isComplete ? "bg-gradient-to-r from-emerald-500 to-emerald-300" : "bg-gradient-to-r from-amber-500 to-violet-400")}
+          initial={false}
+          animate={{ width: `${progressPercent}%` }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        />
+      </div>
+
+      <div className="mt-8 flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-slate-300">Checklist</h3>
+        <span className="text-xs text-slate-600">{items.length} {items.length === 1 ? "item" : "items"}</span>
+      </div>
 
       {items.length === 0 ? (
-        <p>No items yet.</p>
+        <p className="mt-3 rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center text-sm text-slate-500">No items yet. Add your first one below.</p>
       ) : (
-        <ul>
+        <ul className="mt-3 space-y-2">
           {items.map((item) => (
             <li key={item.id}>
-              <hr className="border-gray-500/30 mt-4" />
               {editingId === item.id ? (
                 //EDIT MODE
-                <div className="flex gap-2 mt-4">
-                  <input className="w-[85%] p-2 border rounded-lg border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto]">
+                  <input
+                    className="h-11 rounded-xl border border-white/10 bg-white/[0.035] px-3 text-white outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/10"
                     value={editLabel}
+                    aria-label="Item label"
                     onChange={(e) => setEditLabel(e.target.value)}
                   />
-
-                  <button
-                    type="button"
-                    onClick={() => handleSaveLabel(item.id)}
-                    className="bg-blue-500/80 text-white px-2 pr-3 py-1 rounded-lg hover:bg-blue-500 transition duration-200 cursor-pointer"
-                  >
+                  <button type="button" onClick={() => handleSaveLabel(item.id)} className="h-11 cursor-pointer rounded-xl bg-amber-500 px-5 text-sm font-semibold text-white transition hover:bg-amber-400">
                     Save
                   </button>
-                  <button type="button" onClick={() => setEditingId(null)} className="bg-zinc-700/30 p-1 px-2 border border-zinc-700 rounded-lg hover:bg-zinc-600/40 transition duration-200 cursor-pointer text-zinc-100">
+                  <button type="button" onClick={() => setEditingId(null)} className="h-11 cursor-pointer rounded-xl border border-white/10 bg-white/4 px-5 text-sm text-slate-300 transition hover:bg-white/8">
                     Cancel
                   </button>
                 </div>
               ) : (
                 //NORMAL MODE
-                <div className="flex gap-2 mt-4 justify-between">
-                  <div className="flex gap-4">
+                <div className={cn("group flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition", item.is_done ? "border-emerald-400/15 bg-emerald-400/4" : "border-white/[0.07] bg-white/2.5 hover:border-white/15")}>
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                     <input
                       type="checkbox"
                       checked={item.is_done}
                       onChange={() => handleToggle(item)}
-                      className="cursor-pointer"
+                      className="peer sr-only"
                     />
-                    <span className={cn("text-md", item.is_done && "line-through text-white/40")}>{item.label}</span>
-                  </div>
-                  <div className="flex gap-4">
+                    <span className={cn("grid size-5 shrink-0 place-items-center rounded-md border transition peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400/50", item.is_done ? "border-emerald-400 bg-emerald-400 text-[#0d0d14]" : "border-white/20 text-transparent")}>
+                      <Check className="size-3.5" strokeWidth={3} />
+                    </span>
+                    <span className={cn("truncate text-sm", item.is_done ? "text-slate-500 line-through" : "text-slate-200")}>{item.label}</span>
+                  </label>
+                  <div className="flex gap-1 opacity-60 transition group-hover:opacity-100">
                     <button
                       type="button"
+                      aria-label="Edit item"
                       onClick={() => {
                         setEditingId(item.id);
                         setEditLabel(item.label);
                       }}
-                      className="cursor-pointer text-slate-500 hover:text-white transition duration-200"
+                      className="grid size-8 cursor-pointer place-items-center rounded-lg text-slate-500 transition hover:bg-white/6 hover:text-white"
                     >
-                      <Pencil size={20} />
+                      <Pencil className="size-4" />
                     </button>
-                    <button type="button" onClick={() => handleDelete(item.id)} className="cursor-pointer text-slate-500 hover:text-red-500 transition duration-200">
-                      <Trash size={20} />
+                    <button type="button" aria-label="Delete item" onClick={() => handleDelete(item.id)} className="grid size-8 cursor-pointer place-items-center rounded-lg text-slate-500 transition hover:bg-red-400/10 hover:text-red-300">
+                      <Trash className="size-4" />
                     </button>
                   </div>
                 </div>
               )}
             </li>
           ))}
-          <form onSubmit={handleAdd} className="flex gap-2 mt-4">
-            <input type="text" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Add item..." disabled={adding} className="w-[92%] p-2 border rounded-lg border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white" />
-            <button type="submit" disabled={adding || newLabel.trim() === ""} className="bg-blue-500/80 text-white px-2 pr-3 py-1 rounded-lg hover:bg-blue-500 transition duration-200 cursor-pointer">
-              {adding ? "Adding..." : "+ Add"}
-            </button>
-          </form>
         </ul>
       )}
+
+      <form onSubmit={handleAdd} className="mt-4">
+        <div className="flex gap-2">
+          <input type="text" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Add a new item" disabled={adding} className="h-12 min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.035] px-4 text-white outline-none transition placeholder:text-slate-600 focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/10" />
+          <button type="submit" disabled={adding || newLabel.trim() === ""} className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl bg-amber-500 px-5 text-sm font-semibold text-white transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-40">
+            <Plus className="size-4" />
+            {adding ? "Adding..." : "Add"}
+          </button>
+        </div>
+        {!editingTarget && inputError && <p className="mt-2 text-sm text-red-400">{inputError}</p>}
+      </form>
     </section>
   );
 }

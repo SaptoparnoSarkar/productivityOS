@@ -5,7 +5,7 @@ export function GhostCard() {
   const router = useRouter();
   return (
     <div
-      className="flex flex-col relative p-4.5 border-2 border-dashed cursor-pointer border-gray-700 rounded-2xl hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1 active:translate-y-0 h-75"
+      className="flex flex-col relative p-4.5 border-2 border-dashed bg-gray-900/10 cursor-pointer border-gray-700 rounded-2xl hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1 active:translate-y-0 h-75"
       aria-hidden="true"
       onClick={() => router.push(`/dashboard/subjects/new`)}
     >

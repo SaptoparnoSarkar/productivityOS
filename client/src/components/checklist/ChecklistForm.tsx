@@ -10,12 +10,15 @@ import {
   checklistFormSchema,
 } from "@/schemas/checklist.schema";
 import { Input } from "../ui/input";
+import { Check } from "lucide-react";
+import { MilestoneFormShell } from "../milestones/MilestoneFormShell";
 
 type Props = {
   onSubmit: (values: ChecklistFormOutput) => void | Promise<void>;
+  onBack?: () => void;
 };
 
-export function ChecklistForm({ onSubmit }: Props) {
+export function ChecklistForm({ onSubmit, onBack }: Props) {
   const form = useForm<ChecklistFormInput, unknown, ChecklistFormOutput>({
     resolver: zodResolver(checklistFormSchema),
     defaultValues: {
@@ -25,28 +28,29 @@ export function ChecklistForm({ onSubmit }: Props) {
   });
 
   return (
-    <div className="form">
-      <div className="form-header">
-        <h1 className="form-title">Create Checklist Milestone</h1>
-        <p className="form-subtitle">Create a checklist milestone to track your progress.</p>
-      </div>
+    <MilestoneFormShell
+      step={2}
+      heading="Set up the checklist"
+      description="Add the first item and choose how many items will complete this milestone."
+      onBack={onBack}
+    >
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FieldGroup>
-          <div className="fields">
+          <div className="flex flex-col gap-5">
             <>
               <Controller
                 name="label"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>First Item <span className="text-red-500">*</span></FieldLabel>
+                    <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>First Item <span className="text-red-400">*</span></FieldLabel>
                     <Input
                       {...field}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       placeholder="e.g. Finish the chapter Load Balancing"
                       autoComplete="off"
-                      className="p-4 border border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                      className="h-12 rounded-xl border-white/10 bg-white/[0.035] px-4 text-white focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10"
                     />
                     {fieldState.invalid && (
                       <p className="form-error">{fieldState.error?.message}</p>
@@ -59,7 +63,7 @@ export function ChecklistForm({ onSubmit }: Props) {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Target Count <span className="text-red-500">*</span></FieldLabel>
+                    <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Target Count <span className="text-red-400">*</span></FieldLabel>
                     <Input
                       {...field}
                       id={field.name}
@@ -68,14 +72,11 @@ export function ChecklistForm({ onSubmit }: Props) {
                       aria-invalid={fieldState.invalid}
                       placeholder="e.g. 100"
                       autoComplete="off"
-                      className="p-4 border border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                      className="h-12 rounded-xl border-white/10 bg-white/[0.035] px-4 text-white focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10"
                     />
                     <FieldDescription className="text-zinc-400">
                       How many items are you aiming for?
                     </FieldDescription>
-                    {fieldState.invalid && (
-                      <p className="form-error">{fieldState.error?.message}</p>
-                    )}
                     {fieldState.invalid && (
                       <p className="form-error">{fieldState.error?.message}</p>
                     )}
@@ -88,7 +89,7 @@ export function ChecklistForm({ onSubmit }: Props) {
 
         <button
           type="submit"
-          className="submit-btn"
+          className="mt-8 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 text-sm font-semibold text-white shadow-lg shadow-amber-950/20 transition hover:-translate-y-0.5 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={form.formState.isSubmitting}
         >
           {form.formState.isSubmitting ? (
@@ -96,10 +97,13 @@ export function ChecklistForm({ onSubmit }: Props) {
               <Spinner /> Saving...
             </span>
           ) : (
-            "Create Checklist"
+            <>
+              <Check className="size-4" />
+              Create milestone
+            </>
           )}
         </button>
       </form>
-    </div>
-  );
+    </MilestoneFormShell>
+  )
 }

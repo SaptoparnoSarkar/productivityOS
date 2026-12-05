@@ -2,6 +2,8 @@
 import MilestoneForm from "@/components/milestones/MilestoneForm";
 import { getMilestone } from "@/lib/api/milestones";
 import { GoalVersion, Milestone } from "@/types/milestone";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -46,15 +48,24 @@ export default function EditMilestonePage() {
   if (!milestone) return <div>Milestone not found</div>;
 
   return (
-    <div className="flex justify-center h-[80vh] items-center">
-      <MilestoneForm
-        mode="edit"
-        subjectId={subjectId}
-        milestone={milestone}
-        pendingGoals={pendingGoals}
-        onSuccess={() => router.push(`/dashboard/subjects/${subjectId}/milestones/${milestoneId}`)}
-      />
-    </div>
+    <main className="flex justify-center h-[80vh] items-center">
+      <div className="flex w-full max-w-6xl flex-col gap-4 mx-auto">
+        <Link
+          href={`/dashboard/subjects/${subjectId}/milestones/${milestoneId}`}
+          className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-white"
+        >
+          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
+          Go Back
+        </Link>
+        <MilestoneForm
+          mode="edit"
+          subjectId={subjectId}
+          milestone={milestone}
+          pendingGoals={pendingGoals}
+          onSuccess={() => router.push(`/dashboard/subjects/${subjectId}/milestones/${milestoneId}`)}
+        />
+      </div>
+    </main>
   );
 }
 

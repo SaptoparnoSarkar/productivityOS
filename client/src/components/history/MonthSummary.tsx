@@ -29,7 +29,6 @@ export default function MonthSummary({ summary }: Props) {
                     <p className="text-slate-300 text-sm">{card.label}</p>
                     <p className="text-white text-3xl font-bold">{card.value}</p>
                 </div>
-
             ))}
         </div>
     )

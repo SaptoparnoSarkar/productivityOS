@@ -12,14 +12,19 @@ import { MilestoneList } from "../milestones/MilestoneList";
 import Link from "next/link";
 
 import {
+  ArrowLeft,
   BookOpen,
+  CalendarDays,
+  CheckCircle2,
   Clock,
+  Clock3,
   Edit2,
   Flag,
   Loader,
   LockKeyhole,
   LockOpen,
   PlusIcon,
+  Sparkles,
   Target,
   Trash2,
   Zap,
@@ -89,7 +94,11 @@ export default function SubjectDetailPage() {
     }
   }
 
-  const canComplete = subject?.subject.status === "pending" && subject.stats.total > 0 && subject.stats.done === subject.stats.total;
+  const canComplete =
+    subject?.subject.status === "pending" &&
+    subject.stats.total > 0 &&
+    subject.stats.done === subject.stats.total;
+
 
   //Submit Handler
   async function completeSubject() {
@@ -111,202 +120,177 @@ export default function SubjectDetailPage() {
   if (subjectError) return <div>Error : {subjectError}</div>;
   if (!subject) return <div>Subject not found.</div>;
 
+  const progress = subject.stats.total > 0 ? Math.round((subject.stats.done / subject.stats.total) * 100) : 0;
+  const isComplete = subject.subject.status === "completed";
+
   const dateLabel = formatDate(subject.subject);
+
+
+
   return (
-    <main className="flex flex-col gap-6 max-w-7xl mx-auto py-8">
-      <div>
-        <Link
-          href={"/dashboard/subjects"}
-        >
-          <p className="text-white/50 text-md font-bold hover:text-white transition duration-200 w-fit">← Back to Subjects</p>
-        </Link>
-      </div>
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8">
+      <Link
+        href={"/dashboard/subjects"}
+        className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-white"
+      >
+        <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
+        Back to subjects
+      </Link>
 
-      <section className="detail-card border border-white/15">
-        <div className="flex justify-between items-center">
-          {/* left: Logo + TEXT */}
-          <div className="flex gap-3">
-            <span>
-              <BookOpen className="detail-logo" size={60} />
-            </span>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2">
-                <h2 className="text-white text-3xl font-bold">
-                  {subject.subject.title}
-                </h2>
-                <span className=" text-purple-400 px-2 py-0.5 text-md rounded-lg bg-purple-500/30 capitalize">
-                  {subject.subject.type}
-                </span>
-              </div>
-              <p className="text-white/60">{dateLabel}</p>
-            </div>
-          </div>
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] shadow-2xl shadow-black/20">
+        <div aria-hidden="true" className="absolute -right-20 -top-40 size-105 rounded-full bg-violet-600/15 blur-3xl" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_36%)]" />
 
-          {/* Right: Actions */}
-
-          <div className="flex gap-1.5 mb-15">
-            <Link
-              href={`${id}/edit`}
-              className="text-blue-700 bg-gray-700/30 rounded-lg p-3 flex gap-1 justify-center hover:bg-gray-600/40 transition duration-200"
-            >
-              <Edit2 />
-            </Link>
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={deleting}
-              className="text-red-600 bg-gray-700/30 rounded-lg p-3 flex gap-1 justify-center cursor-pointer hover:bg-gray-600/40 transition duration-200"
-            >
-              {deleting ? <Loader /> : <Trash2 />}
-            </button>
-          </div>
+        <div className="absolute right-5 top-5 z-10 flex gap-2">
+          <Link
+            href={`${id}/edit`}
+            aria-label="Edit subject"
+            className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-violet-400/30 hover:bg-violet-400/10 hover:text-violet-300"
+          >
+            <Edit2 className="size-4" />
+          </Link>
+          <button
+            type="button"
+            aria-label="Delete subject"
+            onClick={handleDelete}
+            disabled={deleting}
+            className="grid size-10 cursor-pointer place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {deleting ? <Loader className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+          </button>
         </div>
 
-        <div className="flex gap-3 ">
-          <div className="flex shrink-0 items-center gap-3 border border-slate-50/20 p-3 rounded-2xl bg-gray-700/20">
-            <span className="p-3 bg-purple-600/30 rounded-lg">
-              <Flag className="text-pink-500 h-6 w-6" />
-            </span>
+        <div className="relative grid gap-8 p-7 sm:p-9 lg:grid-cols-[1fr_300px] lg:p-10">
+          <div className="flex min-w-0 flex-col">
+            <div className="flex items-start gap-4 pr-24">
+              <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-violet-400/20 bg-violet-400/10 text-violet-300 shadow-lg shadow-violet-950/30">
+                <BookOpen className="size-6" />
+              </div>
+              <div className="min-w-0">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-300/80">Subject workspace</span>
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs capitalize text-slate-300">
+                    {subject.subject.type}
+                  </span>
+                </div>
+                <h1 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                  {subject.subject.title}
+                </h1>
+              </div>
+            </div>
 
-            <div className="flex flex-col">
-              <p className="">MILESTONES</p>
-              <span>
-                {subject.stats.done}/{subject.stats.total}
+            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-400">
+              {subject.subject.description || "No description yet. Add a short note to keep the purpose of this subject visible."}
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-3 text-sm text-slate-400">
+              <span className="inline-flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/3 px-3 py-2">
+                <CalendarDays className="size-4 text-slate-500" />
+                {dateLabel}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/3 px-3 py-2">
+                <Clock3 className="size-4 text-slate-500" />
+                {subject.subject.has_pomodoro ? "Pomodoro enabled" : "Pomodoro not enabled"}
+              </span>
+              <span className={cn(
+                "inline-flex items-center gap-2 rounded-xl border px-3 py-2",
+                isComplete
+                  ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+                  : "border-amber-400/20 bg-amber-400/10 text-amber-300",
+              )}>
+                {isComplete ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}
+                {isComplete ? "Completed" : "In progress"}
               </span>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 border border-slate-50/20 p-3 rounded-2xl bg-gray-700/20">
-            <span className="p-3 bg-blue-800 rounded-lg">
-              <Zap className="text-blue-400 h-6 w-6" />
-            </span>
-
-            <div className="flex flex-col">
-              <p>Xp Reward</p>
-              <p>+500</p>
+          <aside className="flex flex-col rounded-2xl border border-white/8 bg-black/20 p-5 mt-10">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Overall progress</span>
+              <span className="text-sm font-semibold text-violet-300">{progress}%</span>
             </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-3 border border-slate-50/20 p-3 rounded-2xl bg-gray-700/20">
-            <span className="p-3 bg-yellow-400/30 rounded-lg">
-              <Clock className="text-yellow-400 h-6 w-6" />
-            </span>
-
-            <div className="flex flex-col">
-              <p>STATUS</p>
-              <p
-                className={cn(
-                  "",
-                  subject.subject.status === "pending"
-                    ? "text-yellow-400"
-                    : "text-green-500",
-                )}
-              >
-                {subject.subject.status === "pending"
-                  ? "In Progress"
-                  : "Completed"}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Progress Section */}
-        <div className="flex justify-between my-8">
-          <div>
-            <div className="flex justify-between w-180 mb-2 text-md text-slate-400">
-              <p>Progress</p>{" "}
-              <p>
-                {subject.stats.done / subject.stats.total
-                  ? Math.floor((subject.stats.done / subject.stats.total) * 100)
-                  : 0}
-                %
-              </p>
-            </div>
-            <div className="h-2 w-full bg-gray-600 rounded-full">
+            <div className="my-6 flex justify-center">
               <div
-                className={cn(
-                  "h-2 rounded-full",
-                  subject.stats.total > 0 &&
-                  (subject.stats.done / subject.stats.total === 1
-                    ? "bg-green-500"
-                    : "bg-purple-500"),
-                )}
-                style={{
-                  width: `${(subject.stats.done / subject.stats.total) * 100}%`,
-                }}
-              />
+                className="grid size-32 place-items-center rounded-full"
+                style={{ background: `conic-gradient(${isComplete ? "#34d399" : "#8b5cf6"} ${progress * 3.6}deg, rgba(255,255,255,0.08) 0deg)` }}
+              >
+                <div className="grid size-26 place-items-center rounded-full bg-[#14141d] text-center">
+                  <div>
+                    <strong className="block text-2xl font-semibold text-white">{subject.stats.done}/{subject.stats.total}</strong>
+                    <span className="text-xs text-slate-500">milestones</span>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Subject Complete Button */}
-          <div className="flex flex-col">
             <button
               type="button"
               disabled={!canComplete || completing}
-              onClick={() => completeSubject()}
+              onClick={completeSubject}
               className={cn(
-                "rounded-2xl px-6 py-4 font-bold text-md transition-all flex gap-2 items-center",
+                "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition",
                 !canComplete
-                  ? "bg-gray-600 text-slate-400 cursor-not-allowed"
-                  : "bg-green-500 text-white hover:bg-green-600 cursor-pointer",
+                  ? "cursor-not-allowed border border-white/[0.07] bg-white/4 text-slate-600"
+                  : "cursor-pointer bg-emerald-500 text-white shadow-lg shadow-emerald-950/30 hover:-translate-y-0.5 hover:bg-emerald-400",
               )}
             >
-              {!canComplete ? (
-                <>
-                  <LockKeyhole className="h-6 w-6" />
-                  <span>Complete Subject</span>
-                </>
-              ) : (
-                <>
-                  <LockOpen className="h-6 w-6" />
-                  <span>{completing ? "Completing..." : "Complete Subject"}</span>
-                </>
-              )}
+              {!canComplete ? <LockKeyhole className="size-4" /> : <LockOpen className="size-4" />}
+              {completing ? "Completing..." : isComplete ? "Subject completed" : "Complete subject"}
             </button>
-          </div>
+          </aside>
+        </div>
+
+        <div className="relative grid border-t border-white/[0.07] sm:grid-cols-3">
+          {[
+            { icon: Flag, label: "Milestones", value: `${subject.stats.done} of ${subject.stats.total}`, color: "text-fuchsia-300 bg-fuchsia-400/10" },
+            { icon: Zap, label: "Completion reward", value: "+500 XP", color: "text-blue-300 bg-blue-400/10" },
+            { icon: Target, label: "Next target", value: subject.stats.total === 0 ? "Add a milestone" : `${subject.stats.total - subject.stats.done} remaining`, color: "text-cyan-300 bg-cyan-400/10" },
+          ].map(({ icon: Icon, label, value, color }, index) => (
+            <div key={label} className={cn("flex items-center gap-3 px-6 py-5", index > 0 && "border-t border-white/[0.07] sm:border-l sm:border-t-0")}>
+              <span className={cn("grid size-10 place-items-center rounded-xl", color)}>
+                <Icon className="size-4" />
+              </span>
+              <div>
+                <p className="text-xs uppercase tracking-[0.14em] text-slate-600">{label}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-200">{value}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Milestones */}
-      <section className="detail-card">
-        <div className="flex justify-between items-center">
-          {/* Left: Milestone Title + Desc */}
-          <div className="flex items-center gap-3">
-            <span>
-              <Target className="bg-cyan-400 p-[15px] rounded-lg shadow-[0_0_20px_rgba(51, 191, 234, 0.4)] shrink-0" size={60} />
+      <section className="overflow-hidden rounded-[26px] border border-white/8 bg-[#111118]">
+        <div className="flex flex-col gap-5 border-b border-white/[0.07] px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <span className="grid size-11 place-items-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
+              <Target className="size-5" />
             </span>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-1">
-                <h2 className="detail-title">Milestones</h2>
-                <span className="text-white/70 text-sm font-bold mt-1"> ({subject.stats.total})</span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-semibold text-white">Milestone roadmap</h2>
+                <span className="rounded-full bg-white/6 px-2 py-0.5 text-xs text-slate-400">{subject.stats.total}</span>
               </div>
-              <p className="text-white/60">
-                Use milestones to track your progress.
-              </p>
+              <p className="mt-1 text-sm text-slate-500">Turn the subject into small, finishable wins.</p>
             </div>
           </div>
-          {/* Right: Action */}
-          <div>
+          {subject.stats.total > 0 && (
             <Link
               href={`/dashboard/subjects/${id}/milestones/new`}
               className={cn(
-                "border border-slate-50/20 rounded-[10] py-2 px-2.5 text-slate-400 hover:bg-gray-600/10 hover:text-white transition-colors duration-200 flex items-center gap-2",
-                subject.subject.status === "completed" && "hidden",
+                "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-violet-500 px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-400",
+                isComplete && "hidden",
               )}
             >
-              <PlusIcon size={20} />
-              <span>Add New Milestone</span>
+              <PlusIcon className="size-4" />
+              Add milestone
             </Link>
-          </div>
+          )}
         </div>
 
-        <div className="flex flex-col mt-4 w-full justify-center">
-          <MilestoneList subjectId={id} />
+        <div className="w-full p-6">
+          <MilestoneList subjectId={id} canCreate={!isComplete} />
         </div>
       </section>
-
-      {/* Recent sessions card - table */}
-      {/* TODO: Recent Session Component */}
     </main>
   );
 }

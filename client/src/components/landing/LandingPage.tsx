@@ -152,8 +152,8 @@ export default function LandingPage() {
             </section>
 
             {/* Stats Section */}
-            <section className="border-y border-white/[0.06] bg-white/[0.018]">
-                <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/[0.06] px-5 sm:px-8 md:grid-cols-4 lg:px-10">
+            <section className="border-y border-white/6 bg-white/[0.018]">
+                <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/6 px-5 sm:px-8 md:grid-cols-4 lg:px-10">
                     {stats.map(([label, value]) => (
                         <div
                             key={label} className="px-4 py-8 text-center sm:py-10">
@@ -185,7 +185,7 @@ export default function LandingPage() {
                         </p>
                     </div>
 
-                    <div className="border-t border-white/[0.08]">
+                    <div className="border-t border-white/8">
                         {features.map((feature, index) => {
                             const Icon = feature.icon;
                             return (
@@ -195,9 +195,9 @@ export default function LandingPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.45 }}
                                     transition={{ delay: index * 0.08, duration: 0.55 }}
-                                    className="group grid gap-5 border-b border-white/[0.08] py-7 sm:grid-cols-[48px_1fr_auto] sm:items-start sm:py-8"
+                                    className="group grid gap-5 border-b border-white/8 py-7 sm:grid-cols-[48px_1fr_auto] sm:items-start sm:py-8"
                                 >
-                                    <div className="grid size-11 place-items-center rounded-xl border border-violet-300/10 bg-violet-400/[0.08] text-violet-300 transition group-hover:bg-violet-400/[0.14]">
+                                    <div className="grid size-11 place-items-center rounded-xl border border-violet-300/10 bg-violet-400/8 text-violet-300 transition group-hover:bg-violet-400/[0.14]">
                                         <Icon className="size-5" />
                                     </div>
                                     <div>

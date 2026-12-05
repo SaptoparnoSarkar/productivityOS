@@ -21,15 +21,15 @@ export function hashToken(token: string): string {
 const isProd = process.env.NODE_ENV === "production";
 const base = {
   httpOnly: true,
-  secure: isProd,
-  sameSite: (isProd ? "none" : "lax") as "none" | "lax",
-}
+  secure: true, //isProd
+  sameSite: "none" as const, //(isProd ? "none" : "lax") as "none" | "lax"
+};
 
 //Cookie Settings
 export const ACCESS_TOKEN_OPTIONS = {
   ...base,
   path: "/",
-  maxAge: 60 * 60 * 24 * 30, //How long the browser keeps the cookies. 
+  maxAge: 60 * 60 * 24 * 30, //How long the browser keeps the cookies.
 };
 
 export const REFRESH_TOKEN_OPTIONS = {
@@ -37,4 +37,3 @@ export const REFRESH_TOKEN_OPTIONS = {
   path: "/auth",
   maxAge: 60 * 60 * 24 * 30,
 };
-
