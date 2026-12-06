@@ -66,6 +66,14 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
                 }
                 )}
             </div>
+            <div className="flex gap-6 mt-7">
+                {Object.entries(LEVEL_STYLES).map(([level, style]) => (
+                    <div key={level} className="flex gap-3 items-center">
+                        <div className={`p-2 w-4 h-4 rounded-sm ${style} `} />
+                        <p className="text-md text-slate-400 capitalize">{level === "gold" ? "Gold(3+ day streak)" : level}</p>
+                    </div>
+                ))}
+            </div>
         </div>
     )
 }
