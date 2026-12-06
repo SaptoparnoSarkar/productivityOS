@@ -5,22 +5,23 @@ import { DayHistory } from "@/types/history";
 import { useEffect, useState } from "react";
 
 type Props = {
-    date: string | null;
+    selectedDate: string | null;
 }
 
-export default function DayPanel({ date }: Props) {
+export default function DayPanel({ selectedDate }: Props) {
     const [data, setData] = useState<DayHistory | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("")
 
     useEffect(() => {
-        if (!date) {
+        if (!selectedDate) {
             setData(null);
             setError("");
             setLoading(false);
             return;
         }
-        const targetDate = date;
+        const targetDate = selectedDate;
+
         let ignore = false;
         setError("")
         setLoading(true);
@@ -40,11 +41,11 @@ export default function DayPanel({ date }: Props) {
         return () => {
             ignore = true
         }
-    }, [date])
+    }, [selectedDate])
 
     return (
         <div className="border border-slate-700 bg-white/5 rounded-2xl p-6 text-white">
-            {date === null && <p>Pick a day to see the details.</p>}
+            {selectedDate === null && <p>Pick a day to see the details.</p>}
             {loading && <p>Loading...</p>}
             {error && <p className="text-rose-400">{error}</p>}
             {data && !loading && !error && <p>{data.date} and {data.totals.xp} XP</p>}

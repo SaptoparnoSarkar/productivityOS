@@ -16,10 +16,10 @@ export function leadingBlanks(month: string): number {
   return (getDay(firstDay) + 6) % 7;
 }
 
-// // To stop users clicking days that haven't happened yet.
-// export function isFutureDay(date: string, today: string): boolean {
-//     return date > today;
-// }
+// To stop users clicking days that haven't happened yet.
+export function isFutureDay(date: string, today: string): boolean {
+  return date > today;
+}
 
 // returns eg: December 2026
 export function monthLabel(month: string): string {

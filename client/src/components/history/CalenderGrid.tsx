@@ -1,4 +1,4 @@
-import { leadingBlanks } from "@/lib/history/date";
+import { isFutureDay, leadingBlanks } from "@/lib/history/date";
 import { CalendarDay, DayLevel } from "@/types/history";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -9,7 +9,7 @@ type Props = {
     days: CalendarDay[];
     selectedDate: string | null;
     onSelect: (date: string) => void;
-    isToday: string;
+    todayDate: string;
 }
 
 
@@ -23,7 +23,7 @@ const LEVEL_STYLES: Record<DayLevel, string> = {
     gold: "bg-yellow-400 border-transparent text-black"
 }
 
-export default function CalendarGrid({ month, days, selectedDate, onSelect, isToday }: Props) {
+export default function CalendarGrid({ month, days, selectedDate, onSelect, todayDate }: Props) {
     //How many blanks come first
     const blanks = leadingBlanks(month);
     const reduceMotion = useReducedMotion();
@@ -43,7 +43,8 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, isTo
 
                 {days.map((day, index) => {
                     const isSelected = day.date === selectedDate;
-                    const isCurrentDay = day.date === isToday;
+                    const isCurrentDay = day.date === todayDate;
+                    const isDisabled = isFutureDay(day.date, todayDate);
                     return (
                         <motion.button
                             type="button"
@@ -52,19 +53,18 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, isTo
                             initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.22, delay: index * 0.02, ease: "easeOut" }}
-                            aria-pressed={isSelected}
-                            className={`flex h-16 items-center justify-center rounded-xl border cursor-pointer ${isCurrentDay ? "ring-2 ring-amber-400" : ""} ${LEVEL_STYLES[day.level]} ${isSelected ? "outline-2 outline-white/70 outline-offset-2" : ""}  `}>
+                            aria-current={isCurrentDay ? "date" : undefined}
+                            disabled={isDisabled}
+                            className={`relative flex h-16 items-center justify-center rounded-xl border cursor-pointer disabled:opacity-40 disabled:cursor-default ${LEVEL_STYLES[day.level]} ${isSelected ? "outline-2 outline-white/70 outline-offset-2" : ""}  `}>
                             <span className="font-semibold">{Number(day.date.slice(8))}</span>
+                            {isCurrentDay && (
+                                <span className="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-red-500" />
+                            )}
                         </motion.button>
                     )
                 }
                 )}
             </div>
-            <motion.div
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
-            >
-                {/* Iterate over keys & values */}
-            </motion.div>
         </div>
     )
 }
