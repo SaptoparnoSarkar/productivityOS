@@ -66,6 +66,5 @@ export default function EditMilestonePage() {
         />
       </div>
     </main>
-  );
+  )
 }
-

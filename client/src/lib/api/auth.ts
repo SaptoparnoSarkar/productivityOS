@@ -3,10 +3,10 @@
 import { apiClient } from "../apiClient";
 
 //call apiClient with POST /auth/signup and { email, password }
-export function signup(email: string, password: string) {
+export function signup(email: string, password: string, timezone: string) {
   return apiClient("/auth/signup", {
     method: "POST",
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, timezone }),
   });
 }
 

@@ -9,10 +9,14 @@ export async function findUserByEmail(email: string) {
   return result.rows[0] || null;
 }
 //Insert User
-export async function insertUser(email: string, passwordHash: string) {
+export async function insertUser(
+  email: string,
+  passwordHash: string,
+  timezone: string,
+) {
   const result = await pool.query(
-    "INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id",
-    [email, passwordHash],
+    "INSERT INTO users (email, password_hash, timezone) VALUES ($1, $2, $3) RETURNING id",
+    [email, passwordHash, timezone],
   );
   return result.rows[0];
 }

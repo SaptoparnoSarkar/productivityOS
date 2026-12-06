@@ -143,7 +143,6 @@ export default function ChecklistItemsList({ milestoneId }: Props) {
 
   return (
     <section className="w-full">
-
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Progress</p>
@@ -155,7 +154,7 @@ export default function ChecklistItemsList({ milestoneId }: Props) {
         </div>
 
         <div className="flex flex-col items-end gap-3">
-          <span className={cn("rounded-full px-3 py-1 text-sm font-semibold tabular-nums", isComplete ? "bg-emerald-400/10 text-emerald-300" : "bg-white/[0.06] text-slate-300")}>
+          <span className={cn("rounded-full px-3 py-1 text-sm font-semibold tabular-nums", isComplete ? "bg-emerald-400/10 text-emerald-300" : "bg-white/6 text-slate-300")}>
             {isComplete ? "Complete" : `${progressPercent}%`}
           </span>
           {!editingTarget && (
@@ -171,7 +170,7 @@ export default function ChecklistItemsList({ milestoneId }: Props) {
           <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
             <input type="number" min={1} max={100} value={targetInput} aria-label="Target count" onChange={(e) => setTargetInput(Number(e.target.value))} className="h-11 rounded-xl border border-white/10 bg-white/[0.035] px-3 text-white outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/10" />
             <button type="button" onClick={handleSaveTarget} className="h-11 cursor-pointer rounded-xl bg-amber-500 px-5 text-sm font-semibold text-white transition hover:bg-amber-400">Save</button>
-            <button type="button" onClick={() => setEditingTarget(false)} className="h-11 cursor-pointer rounded-xl border border-white/10 bg-white/4 px-5 text-sm text-slate-300 transition hover:bg-white/[0.08]">Cancel</button>
+            <button type="button" onClick={() => setEditingTarget(false)} className="h-11 cursor-pointer rounded-xl border border-white/10 bg-white/4 px-5 text-sm text-slate-300 transition hover:bg-white/8">Cancel</button>
           </div>
           {inputError && <p className="mt-3 text-sm text-red-400">{inputError}</p>}
         </div>
@@ -179,7 +178,7 @@ export default function ChecklistItemsList({ milestoneId }: Props) {
 
       <div className="mt-8 h-3 overflow-hidden rounded-full bg-white/[0.07]">
         <motion.div
-          className={cn("h-full rounded-full", isComplete ? "bg-gradient-to-r from-emerald-500 to-emerald-300" : "bg-gradient-to-r from-amber-500 to-violet-400")}
+          className={cn("h-full rounded-full", isComplete ? "bg-linear-to-r from-emerald-500 to-emerald-300" : "bg-linear-to-r from-amber-500 to-violet-400")}
           initial={false}
           animate={{ width: `${progressPercent}%` }}
           transition={{ duration: 0.6, ease: "easeOut" }}

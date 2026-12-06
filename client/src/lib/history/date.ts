@@ -1,13 +1,13 @@
-import { format, getDay, parseISO } from "date-fns";
+import { addMonths, format, getDay, parseISO } from "date-fns";
 
 export function todayKey(now: Date = new Date()): string {
   return format(now, "yyyy-MM-dd");
 }
 
 export function shiftMonth(month: string, delta: number): string {
-  const date = new Date(month + "-01");
-  date.setMonth(date.getMonth() + delta);
-  return format(date, "yyyy-MM");
+  const date = parseISO(month + "-01");
+  const next = addMonths(date, delta); //hands roll-over
+  return format(next, "yyyy-MM");
 }
 
 // Which week column does the 1st of the month go in

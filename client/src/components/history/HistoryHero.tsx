@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import MonthSummary from "./MonthSummary";
-import CalendarGrid from "./CalenderGrid";
+import CalendarGrid from "./CalendarGrid";
 import DayPanel from "./DayPanel";
 
 

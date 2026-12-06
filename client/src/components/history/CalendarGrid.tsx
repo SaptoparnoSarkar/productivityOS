@@ -2,8 +2,6 @@ import { isFutureDay, leadingBlanks } from "@/lib/history/date";
 import { CalendarDay, DayLevel } from "@/types/history";
 import { motion, useReducedMotion } from "framer-motion";
 
-
-
 type Props = {
     month: string;
     days: CalendarDay[];
@@ -11,7 +9,6 @@ type Props = {
     onSelect: (date: string) => void;
     todayDate: string;
 }
-
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const LEVEL_STYLES: Record<DayLevel, string> = {
@@ -28,6 +25,7 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
     const blanks = leadingBlanks(month);
     const reduceMotion = useReducedMotion();
 
+
     return (
         <div className="border border-slate-700 bg-white/5 rounded-2xl p-6">
             <div className="grid grid-cols-7 gap-2">
@@ -42,6 +40,7 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
                 ))}
 
                 {days.map((day, index) => {
+                    console.log(day.level)
                     const isSelected = day.date === selectedDate;
                     const isCurrentDay = day.date === todayDate;
                     const isDisabled = isFutureDay(day.date, todayDate);
@@ -59,7 +58,9 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
                             <span className="font-semibold">{Number(day.date.slice(8))}</span>
                             {isCurrentDay && (
                                 <span className="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-red-500" />
+
                             )}
+
                         </motion.button>
                     )
                 }
@@ -68,5 +69,3 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
         </div>
     )
 }
-
-

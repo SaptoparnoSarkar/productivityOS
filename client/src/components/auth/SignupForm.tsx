@@ -22,13 +22,13 @@ export function SignupForm() {
     })
 
     const router = useRouter()
-
     const [formError, setFormError] = useState<string>('')
 
     async function onSubmit(data: SignupFormData) {
         setFormError('');
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         try {
-            await signup(data.email, data.password)
+            await signup(data.email, data.password, timezone)
             //Redirect with email in URL
             router.push(`/verify-email?email=${encodeURIComponent(data.email)}`)
         } catch (error) {

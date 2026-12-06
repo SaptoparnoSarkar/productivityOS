@@ -26,7 +26,11 @@ export async function authRoutes(fastify: FastifyInstance) {
     if (!result.success) {
       return reply.status(400).send({ message: formatZodError(result.error) });
     }
-    const response = await signupUser(result.data.email, result.data.password);
+    const response = await signupUser(
+      result.data.email,
+      result.data.password,
+      result.data.timezone,
+    );
     return reply.status(201).send(response);
   });
 

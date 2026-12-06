@@ -13,6 +13,17 @@ export const signupSchema = z.object({
           "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
       },
     ),
+  timezone: z
+    .string()
+    .refine((value) => {
+      try {
+        new Intl.DateTimeFormat("en-US", { timeZone: value });
+        return true;
+      } catch {
+        return false;
+      }
+    })
+    .catch("UTC"),
 });
 
 export type SignupInput = z.infer<typeof signupSchema>;

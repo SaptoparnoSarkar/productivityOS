@@ -27,7 +27,11 @@ import {
 import { sendVerificationEmail } from "./email.service.js";
 
 // TODO: Make this a transaction (If insertUser fails, or insertVerification code fails revert the transaction.)
-export async function signupUser(email: string, password: string) {
+export async function signupUser(
+  email: string,
+  password: string,
+  timezone: string,
+) {
   //Guard
   const existingUser = await findUserByEmail(email);
   if (existingUser) {
@@ -35,18 +39,17 @@ export async function signupUser(email: string, password: string) {
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
-  const user = await insertUser(email, passwordHash);
+  const user = await insertUser(email, passwordHash, timezone);
   const verificationCode = generateVerificationCode();
 
   const FIFTEEN_MINUTES = 1000 * 60 * 15;
   const expiredAt = new Date(Date.now() + FIFTEEN_MINUTES);
   await insertVerificationCode(user.id, String(verificationCode), expiredAt);
 
-  await sendVerificationEmail(email, verificationCode)
+  await sendVerificationEmail(email, verificationCode);
 
   return { message: "User Created Successfully" };
 }
-
 
 // TODO: Make this a transaction
 export async function verifyEmail(email: string, code: string) {
@@ -93,10 +96,6 @@ export async function verifyEmail(email: string, code: string) {
   return { token: jwt, refreshToken: rawToken };
 }
 
-
-
-
-
 export async function loginUser(email: string, password: string) {
   //Find user by email
   const user = await findUserByEmail(email);
@@ -141,7 +140,6 @@ export async function loginUser(email: string, password: string) {
   return { token: jwt, refreshToken: rawToken };
 }
 
-
 export async function resendVerificationCode(email: string) {
   //Find user & What if they don't exist?
   let user = await findUserByEmail(email);
@@ -163,8 +161,6 @@ export async function resendVerificationCode(email: string) {
     }
   }
 
-
-
   //Generate new Code + Expiry
   const verificationCode = generateVerificationCode();
   const FIFTEEN_MINUTES = 1000 * 60 * 15;
@@ -178,9 +174,6 @@ export async function resendVerificationCode(email: string) {
   //Return response
   return { message: "Verification Code Resent Successfully" };
 }
-
-
-
 
 export async function refreshToken(refreshToken: string) {
   //Hash Token & Look it up in DB
@@ -216,9 +209,6 @@ export async function refreshToken(refreshToken: string) {
   //return both tokens
   return { token: jwt, refreshToken: rawToken };
 }
-
-
-
 
 export async function signOut(refreshToken: string) {
   //Hash it -> Remove it in DB
