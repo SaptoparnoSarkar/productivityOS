@@ -18,6 +18,8 @@ import { Input } from "../ui/input";
 import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "../ui/input-group";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
+import { MilestoneFormShell } from "./MilestoneFormShell";
+import { ArrowRight, Hash, ListChecks } from "lucide-react";
 
 
 type Props =
@@ -79,29 +81,29 @@ export default function MilestoneForm(props: Props) {
 
 
   return (
-    <div className="form">
-      <div className="form-header">
-        <h1 className="form-title">{mode === "create" ? "Create Milestone" : "Edit Milestone"}</h1>
-        <p className="form-subtitle">
-          {mode === "create" ? "Create a milestone to track your progress." : "Edit your milestone."}
-        </p>
-      </div>
-
+    <MilestoneFormShell
+      step={1}
+      mode={mode}
+      heading={mode === 'create' ? "Define the milestone" : "Update the milestone"}
+      description={mode === "create"
+        ? "Give this checkpoint a clear name, cadence, and tracking style."
+        : "Refine the details while keeping your existing progress intact."}
+    >
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FieldGroup>
-          <div className="fields">
+          <div className="flex flex-col gap-5">
             <Controller
               name="title"
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Milestone Title<span className="text-red-500">*</span> </FieldLabel>
+                  <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Milestone Title<span className="text-red-400">*</span> </FieldLabel>
                   <Input
                     {...field}
                     id={field.name}
                     aria-invalid={fieldState.invalid}
-                    placeholder='e.g DDIA book, Grokking SD course'
-                    className="p-4 border border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                    placeholder="e.g. Finish DDIA or complete a system design course"
+                    className="h-12 rounded-xl border-white/10 bg-white/[0.035] px-4 text-white focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10"
                   />
                   {fieldState.invalid && (
                     <p className="form-error">{fieldState.error?.message}</p>
@@ -115,13 +117,13 @@ export default function MilestoneForm(props: Props) {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Description <span className="text-slate-400">(optional)</span></FieldLabel>
-                  <InputGroup className="border border-zinc-700 transition-colors bg-zinc-900 focus-within:border-purple-500 focus-within:ring-2 focus-within:ring-purple-500/10">
+                  <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Description <span className="text-slate-500">(optional)</span></FieldLabel>
+                  <InputGroup className="text-slate-200 rounded-xl border-white/10 bg-white/[0.035] transition-colors focus-within:border-amber-400/70 focus-within:ring-2 focus-within:ring-amber-400/10">
                     <InputGroupTextarea
                       {...field}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
-                      placeholder='Enter description'
+                      placeholder="Describe what success looks like for this milestone"
                       rows={6}
                       maxLength={2000}
                       className="min-h-24 resize-none p-4"
@@ -147,13 +149,13 @@ export default function MilestoneForm(props: Props) {
             />
 
 
-            <div className="grid grid-cols-[2fr_1fr] gap-3">
+            <div className="grid gap-4 sm:grid-cols-[1fr_1fr]">
               <Controller
                 name="daily_minimum"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Daily Minimum <span className="text-slate-400">(optional)</span></FieldLabel>
+                    <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Daily Minimum <span className="text-slate-500">(optional)</span></FieldLabel>
                     <Input
                       {...field}
                       value={(field.value as number | undefined) ?? ""}
@@ -161,13 +163,13 @@ export default function MilestoneForm(props: Props) {
                       aria-invalid={fieldState.invalid}
                       placeholder="3"
                       type="number"
-                      className="p-4 border border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                      className="h-12 rounded-xl border-white/10 bg-white/[0.035] px-4 text-white focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10"
                     />
 
                     <FieldDescription className="text-zinc-400">Recommended. Set to gain daily xp.</FieldDescription>
 
                     {mode === "edit" && (
-                      <p className="text-xs text-amber-400 mt-1">⚠ Changes will be reflected next Monday</p>
+                      <p className="mt-1 text-xs text-amber-400">Changes take effect next Monday.</p>
                     )}
 
                     {fieldState.invalid && (
@@ -182,13 +184,13 @@ export default function MilestoneForm(props: Props) {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Unit <span className="text-slate-400">(optional)</span></FieldLabel>
+                    <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Unit <span className="text-slate-500">(optional)</span></FieldLabel>
                     <Input
                       {...field}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       placeholder="e.g: Chapters, Pages"
-                      className="p-4 border border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                      className="h-12 rounded-xl placeholder:slate-300 border-white/10 bg-white/[0.035] px-4 text-white focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10"
                     />
 
                     {fieldState.invalid && (
@@ -205,7 +207,7 @@ export default function MilestoneForm(props: Props) {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Weekly Minimum <span className="text-slate-400">(optional)</span></FieldLabel>
+                  <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Weekly Minimum <span className="text-slate-500">(optional)</span></FieldLabel>
                   <Input
                     {...field}
                     value={(field.value as number | undefined) ?? ""}
@@ -213,13 +215,13 @@ export default function MilestoneForm(props: Props) {
                     aria-invalid={fieldState.invalid}
                     placeholder="5"
                     type="number"
-                    className="p-4 border border-zinc-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500/10 focus:outline-none focus:ring-offset-0 transition-colors bg-zinc-900 text-white"
+                    className="h-12 rounded-xl border-white/10 bg-white/[0.035] px-4 text-white focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10"
                   />
 
                   <FieldDescription className="text-zinc-400">Recommended. Set to gain weekly xp.</FieldDescription>
 
                   {mode === "edit" && (
-                    <p className="text-xs text-amber-400 mt-1">⚠ Changes will be reflected next Monday</p>
+                    <p className="mt-1 text-xs text-amber-400">Changes take effect next Monday.</p>
                   )}
 
                   {fieldState.invalid && (
@@ -237,17 +239,25 @@ export default function MilestoneForm(props: Props) {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Milestone Type <span className="text-red-500">*</span></FieldLabel>
-                    <RadioGroup name={field.name} value={field.value} onValueChange={field.onChange} onBlur={field.onBlur}>
-                      <div className="flex items-center gap-2">
-                        <RadioGroupItem value="counter" id="option-1" />
-                        <Label htmlFor="option-1" className="m-1">Counter</Label>
-                      </div>
+                    <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>How will you track it? <span className="text-red-400">*</span></FieldLabel>
+                    <RadioGroup className="grid gap-3 sm:grid-cols-2" name={field.name} value={field.value} onValueChange={field.onChange} onBlur={field.onBlur}>
+                      <Label htmlFor="option-1" className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-4 transition has-[[data-state=checked]]:border-amber-400/30 has-[[data-state=checked]]:bg-amber-400/[0.06]">
+                        <RadioGroupItem value="counter" id="option-1" className="mt-0.5" />
+                        <Hash className="mt-0.5 size-4 text-amber-300" />
+                        <span>
+                          <strong className="block text-sm text-slate-200">Counter</strong>
+                          <span className="mt-1 block text-xs leading-5 text-slate-500">Track a number toward a target.</span>
+                        </span>
+                      </Label>
 
-                      <div className="flex items-center gap-2">
-                        <RadioGroupItem value="checklist" id="option-2" />
-                        <Label htmlFor="option-2" className="m-1">Checklist</Label>
-                      </div>
+                      <Label htmlFor="option-2" className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-4 transition has-[[data-state=checked]]:border-amber-400/30 has-[[data-state=checked]]:bg-amber-400/[0.06]">
+                        <RadioGroupItem value="checklist" id="option-2" className="mt-0.5" />
+                        <ListChecks className="mt-0.5 size-4 text-amber-300" />
+                        <span>
+                          <strong className="block text-sm text-slate-200">Checklist</strong>
+                          <span className="mt-1 block text-xs leading-5 text-slate-500">Complete a defined set of items.</span>
+                        </span>
+                      </Label>
                     </RadioGroup>
 
                     {fieldState.invalid && (
@@ -267,7 +277,7 @@ export default function MilestoneForm(props: Props) {
 
         <button
           type="submit"
-          className="submit-btn"
+          className="mt-8 cursor-pointer inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 text-sm font-semibold text-white shadow-lg shadow-amber-950/20 transition hover:-translate-y-0.5 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={form.formState.isSubmitting}
         >
           {form.formState.isSubmitting ? (
@@ -276,13 +286,19 @@ export default function MilestoneForm(props: Props) {
               Saving...
             </span>
           ) : mode === "edit" ? (
-            "Save"
+            "Save changes"
           ) : (
-            "Next"
+            <>
+              Continue to setup
+              <ArrowRight className="size-4" />
+            </>
           )}
         </button>
-        {formError && <p className="form-error">{formError}</p>}
+        {formError && <p className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300">{formError}</p>}
       </form>
-    </div>
+    </MilestoneFormShell >
+
+
+
   );
 }

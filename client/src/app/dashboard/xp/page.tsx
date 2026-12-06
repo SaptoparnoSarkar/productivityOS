@@ -1,5 +1,6 @@
 "use client";
 
+import EmptyState from "@/components/ui/EmptyState";
 import { streakWeek } from "@/lib/api/streak";
 import { getXpLog } from "@/lib/api/xp";
 import { cn } from "@/lib/utils";
@@ -79,7 +80,6 @@ export default function XpLogPage() {
   if (error) return <div className="text-center text-red-500">{error}</div>;
   if (!data) return null;
 
-  //destructure
   const { events, totalPages, totalXp, totalXpToday, totalCount } = data.log;
 
   //Sliding Window Pagination
@@ -108,6 +108,44 @@ export default function XpLogPage() {
 
   const pageNumbers = getPageWindow(currentPage, totalPages, WINDOW_SIZE);
 
+  if (events.length === 0) {
+    return (
+      <div className="ml-14 mt-2 mr-12 mb-10">
+        <div className="flex items-center justify-between gap-6">
+          <div>
+            <h1 className="header-text">XP Log</h1>
+            <p className="subheading-text">
+              Track every point earned on your productivity journey.
+            </p>
+          </div>
+          <div className="flex h-fit gap-2">
+            <span className="flex gap-2 rounded-2xl border border-slate-600/20 bg-white/8 p-2 text-white">
+              <span className="w-3 rounded-sm bg-purple-500" />
+              Total XP: <strong className="text-purple-400">{totalXp}</strong>
+            </span>
+            <span className="flex gap-2 rounded-2xl border border-slate-600/20 bg-white/8 p-2 text-white">
+              <span className="w-3 rounded-sm bg-green-500" />
+              Today: <strong className="text-green-400">{totalXpToday}</strong>
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <EmptyState
+            icon={Zap}
+            eyebrow="Your progress ledger"
+            title="Your first XP is ready to be earned"
+            description="Complete a milestone, finish a focus session, or check off meaningful work. Every win will appear here."
+            actionLabel="Start with a subject"
+            actionHref="/dashboard/subjects"
+            footnote="Do the work. The points will follow."
+            shade="emerald"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="ml-14 mt-2 mr-12 mb-10 ">
       {/* Header */}
@@ -115,7 +153,7 @@ export default function XpLogPage() {
         <div>
           <h1 className="header-text">XP Log</h1>
           <p className="subheading-text">
-            Track all XP you've earned on your producitivity journey.{" "}
+            Track all XP you've earned on your productivity journey.{" "}
           </p>
         </div>
         <div className="flex gap-2 h-fit ">

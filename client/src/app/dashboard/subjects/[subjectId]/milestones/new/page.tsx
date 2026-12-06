@@ -9,6 +9,8 @@ import { createMilestone } from "@/lib/api/milestones";
 import { ChecklistFormOutput } from "@/schemas/checklist.schema";
 import { CounterSchemaOutput } from "@/schemas/counter.schema";
 import { CreateMilestoneInput, milestoneCreationSchema } from "@/schemas/milestone.schema";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -17,13 +19,9 @@ import { useState } from "react";
 export default function NewMilestonePage() {
   const params = useParams();
   const subjectId = Number(params.subjectId);
-
   const router = useRouter();
-
   const [milestoneDraft, setMilestoneDraft] = useState<CreateMilestoneInput | null>(null);
-
   const [formError, setFormError] = useState<string>("");
-
 
 
   //Handles second stage form submission for checklist milestones.
@@ -66,19 +64,28 @@ export default function NewMilestonePage() {
   }
 
   return (
-    <main className="flex justify-center h-[80vh] items-center">
-      {formError && <p className="form-error">{formError}</p>}
+    <main className="flex min-h-[calc(100vh-7rem)] items-center justify-center px-6 py-10">
+      {formError && <p className="fixed right-6 top-24 z-50 rounded-xl border border-red-400/20 bg-red-950/90 px-4 py-3 text-sm text-red-300 shadow-xl">{formError}</p>}
 
-      {milestoneDraft === null ? (
-        //If no milestone is created yet, render the milestone form.
-        <MilestoneForm mode="create" subjectId={subjectId} onNext={setMilestoneDraft} />
-      ) : milestoneDraft.type === "checklist" ? (
-        //If the milestone type is a checklist, render the checklist form.
-        <ChecklistForm onSubmit={handleChecklistSubmit} />
-      ) : (
-        //If the milestone type is a counter, render the counter form.
-        <CounterForm mode="create" onSubmit={handleCounterSubmit} unit={milestoneDraft.daily_minimum_unit || ""} />
-      )}
+      <div className="flex w-full max-w-6xl flex-col gap-4 mx-auto">
+        <Link
+          href={`/dashboard/subjects/${subjectId}`}
+          className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-white"
+        >
+          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
+          Go Back
+        </Link>
+        {milestoneDraft === null ? (
+          //If no milestone is created yet, render the milestone form.
+          <MilestoneForm mode="create" subjectId={subjectId} onNext={setMilestoneDraft} />
+        ) : milestoneDraft.type === "checklist" ? (
+          //If the milestone type is a checklist, render the checklist form.
+          <ChecklistForm onSubmit={handleChecklistSubmit} onBack={() => setMilestoneDraft(null)} />
+        ) : (
+          //If the milestone type is a counter, render the counter form.
+          <CounterForm mode="create" onSubmit={handleCounterSubmit} unit={milestoneDraft.daily_minimum_unit || ""} onBack={() => setMilestoneDraft(null)} />
+        )}
+      </div>
     </main>
   );
 }

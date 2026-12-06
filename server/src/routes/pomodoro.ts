@@ -22,6 +22,7 @@ export async function pomodoroRoutes(fastify: FastifyInstance) {
       .status(200)
       .send({ message: "active session fetched successfully", data });
   });
+  
   //start session
   fastify.post("/api/pomodoro/start", async (request, reply) => {
     const userId = request.userId;

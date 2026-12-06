@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BookOpen, Check, Clock, Focus, LayoutDashboard, Orbit, Target, Trophy, Zap } from "lucide-react";
+import { ArrowRight, Check, Focus, Orbit, Target, Trophy, Zap } from "lucide-react";
 import Link from "next/link";
 import { ProductPreview } from "./ProductPreview";
 
@@ -35,7 +35,7 @@ const reveal = {
 };
 
 const stats = [
-    ["12.4k", "focued hours logged"],
+    ["12.4k", "focused hours logged"],
     ["83%", "weekly goal completion"],
     ["28 days", "average active streak"],
     ["4.5/5", "from focused builders"]
@@ -49,13 +49,13 @@ export default function LandingPage() {
         <main className="relative isolate text-white min-h-screen overflow-hidden bg-[#08070d]">
             {/* Header Background */}
             <div className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute left-1/2 top-[-22rem] size-[50rem] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]" />
+                <div className="absolute left-1/2 -top-88 size-200 -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]" />
                 <motion.div
                     animate={reduceMotion ? undefined : { x: [0, 60, 0], y: [0, 35, 0] }}
                     transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute right-[-12rem] top-[28rem] size-[34rem] rounded-full bg-fuchsia-800/10 blur-[140px]"
+                    className="absolute -right-48 top-112 size-136 rounded-full bg-fuchsia-800/10 blur-[140px]"
                 />
-                <div className="absolute inset-x-0 top-0 h-[42rem] bg-[linear-gradient(rgba(255,255,255,0.028)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.028)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+                <div className="absolute inset-x-0 top-0 h-168 bg-[linear-gradient(rgba(255,255,255,0.028)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.028)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
             </div>
             {/* End Header Background */}
 
@@ -152,8 +152,8 @@ export default function LandingPage() {
             </section>
 
             {/* Stats Section */}
-            <section className="border-y border-white/[0.06] bg-white/[0.018]">
-                <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/[0.06] px-5 sm:px-8 md:grid-cols-4 lg:px-10">
+            <section className="border-y border-white/6 bg-white/[0.018]">
+                <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/6 px-5 sm:px-8 md:grid-cols-4 lg:px-10">
                     {stats.map(([label, value]) => (
                         <div
                             key={label} className="px-4 py-8 text-center sm:py-10">
@@ -185,7 +185,7 @@ export default function LandingPage() {
                         </p>
                     </div>
 
-                    <div className="border-t border-white/[0.08]">
+                    <div className="border-t border-white/8">
                         {features.map((feature, index) => {
                             const Icon = feature.icon;
                             return (
@@ -195,9 +195,9 @@ export default function LandingPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.45 }}
                                     transition={{ delay: index * 0.08, duration: 0.55 }}
-                                    className="group grid gap-5 border-b border-white/[0.08] py-7 sm:grid-cols-[48px_1fr_auto] sm:items-start sm:py-8"
+                                    className="group grid gap-5 border-b border-white/8 py-7 sm:grid-cols-[48px_1fr_auto] sm:items-start sm:py-8"
                                 >
-                                    <div className="grid size-11 place-items-center rounded-xl border border-violet-300/10 bg-violet-400/[0.08] text-violet-300 transition group-hover:bg-violet-400/[0.14]">
+                                    <div className="grid size-11 place-items-center rounded-xl border border-violet-300/10 bg-violet-400/8 text-violet-300 transition group-hover:bg-violet-400/[0.14]">
                                         <Icon className="size-5" />
                                     </div>
                                     <div>

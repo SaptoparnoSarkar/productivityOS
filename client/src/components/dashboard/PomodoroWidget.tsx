@@ -117,7 +117,7 @@ export function PomodoroWidget() {
   return (
     <div>
       <div className="flex flex-col justify-center items-center gap-4">
-        <Link href={'/dashboard/pomodoro'} className="hover:scale-102 transition-all duration-200 hover:shadow-lg hover:shadow-fuchsia-700 rounded-full">
+        <Link href={'/dashboard/pomodoro'}>
           {session ? (
             <>
               <TimerRing
@@ -146,7 +146,7 @@ export function PomodoroWidget() {
         </div>
       </div>
 
-      <div className="text-white absolute top-7 right-4 z-10">
+      {/* <div className="text-white absolute top-7 right-4 z-10">
         {session?.status === "active" ? (
           <div>
             <div className="flex">
@@ -185,7 +185,7 @@ export function PomodoroWidget() {
           </div>
         )}
 
-      </div>
+      </div> */}
     </div>
   );
 }

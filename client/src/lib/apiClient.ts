@@ -35,7 +35,7 @@ export async function apiClient<T>(
           if (res.status === 401) return false;
           // Server failures should show an error instead of logging the user out.
           if (!res.ok) {
-            throw new Error("Unable to refresh session. Please try again")
+            throw new Error("Unable to refresh session. Please try again");
           }
           return true;
         })
@@ -51,7 +51,7 @@ export async function apiClient<T>(
     }
     //If refresh also fail, leave the protected page.
     if (typeof window !== "undefined") {
-      window.location.replace('/signin')
+      window.location.replace("/signin");
     }
     throw new Error("Session expired");
   }
@@ -64,7 +64,13 @@ export async function apiClient<T>(
     throw new Error("Session expired.");
   }
 
-  const data = await response.json();
+  let data: any;
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw new Error("Something went wrong, we're trying to fix it.");
+  }
+
   if (!response.ok) {
     throw new Error(data.message || "Something went wrong");
   }

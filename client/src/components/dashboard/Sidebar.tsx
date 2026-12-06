@@ -4,6 +4,7 @@ import { TooltipProvider } from "../ui/tooltip";
 import { NavIcon } from "./NavIcon";
 import {
   BookOpen,
+  CalendarDays,
   Flame,
   LayoutDashboard,
   PanelRightClose,
@@ -19,6 +20,7 @@ const NavItems = [
   { label: "Home", href: "/dashboard", icon: LayoutDashboard },
   { label: "Subjects", href: "/dashboard/subjects", icon: BookOpen },
   { label: "Milestones Config", href: "/dashboard/subjects/milestones", icon: Flame },
+  { label: "History", href: "/dashboard/history", icon: CalendarDays },
   { label: "XP", href: "/dashboard/xp", icon: Zap },
   { label: "Pomodoro", href: "/dashboard/pomodoro", icon: Timer },
   { label: "Weakness", href: "/dashboard/weakness", icon: TriangleAlert },

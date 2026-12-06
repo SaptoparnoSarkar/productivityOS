@@ -20,12 +20,13 @@ import { milestoneRoutes } from "./routes/milestone.js";
 import { checklistItemRoutes } from "./routes/checklistItem.js";
 import { counterRoutes } from "./routes/counter.js";
 import { subjectRoutes } from "./routes/subject.js";
+import { historyRoutes } from "./routes/history.js";
 
 //Fastify Instance
 const fastify = Fastify({ logger: true });
 
 const port = Number(process.env.PORT) || 4000;
-const host = '0.0.0.0';
+const host = "0.0.0.0";
 
 const start = async () => {
   try {
@@ -39,9 +40,12 @@ const start = async () => {
 
     //Register Cors
     await fastify.register(fastifyCors, {
-      origin: ["https://productivity-os-gilt.vercel.app", "http://localhost:3000"],
+      origin: [
+        "https://productivity-os-gilt.vercel.app",
+        "http://localhost:3000",
+      ],
       credentials: true,
-      methods: ["GET", "POST", "PATCH", "DELETE"],
+      methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     });
 
     //Register Cookie Plugin
@@ -88,6 +92,8 @@ const start = async () => {
     fastify.log.info("weakness routes check");
     await fastify.register(showcaseRoutes);
     fastify.log.info("showcase routes check");
+    await fastify.register(historyRoutes);
+    fastify.log.info("history routes check");
 
     //Start listening
     await fastify.listen({ port, host });

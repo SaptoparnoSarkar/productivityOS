@@ -5,6 +5,7 @@ import { Subject } from "@/types/subject";
 import { SubjectPicker } from "./SubjectPicker";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { ArrowRight, BookOpen } from "lucide-react";
 
 type PomodoroTimerCardProps = {
   subjects: Subject[];
@@ -61,8 +62,26 @@ export function PomodoroTimerCard({
         verdict={verdict}
       />
 
-      {subjects.length === 0 ? <Link href={"/dashboard/subjects/new"} className="text-center text-white text-2xl cursor-pointer hover:text-purple-500 transition-all duration-300 hover:scale-102">Create a subject to enable pomodoro</Link>
-        : <div>
+      {subjects.length === 0 ? (
+        <div className="flex max-w-md flex-col items-center text-center">
+          <div className="mb-3 flex items-center gap-2 text-sm font-medium text-violet-300">
+            <BookOpen className="size-4" />
+            One quick setup step
+          </div>
+          <h2 className="text-xl font-semibold text-white">Choose what this focus time is for</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-400">
+            Create a subject first, then return here to start your first focused session.
+          </p>
+          <Link
+            href="/dashboard/subjects/new"
+            className="group mt-5 inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-400"
+          >
+            Create a subject
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      )
+        : (<div>
           <p className="text-white flex justify-center items-center">
             Subject: <SubjectPicker subjects={subjects} value={displayedSubjectId} onChange={onSubjectChange} disabled={session !== null || isMutating || subjects.length === 0} />
           </p>
@@ -124,7 +143,7 @@ export function PomodoroTimerCard({
             </button>
 
           </div>
-        </div>}
+        </div>)}
 
 
 

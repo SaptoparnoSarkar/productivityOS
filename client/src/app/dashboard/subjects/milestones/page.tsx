@@ -2,10 +2,10 @@
 
 import { ActiveCapacityBar } from "@/components/milestones/ActiveCapacityBar";
 import MilestoneCard from "@/components/milestones/MilestoneCard";
+import EmptyState from "@/components/ui/EmptyState";
 import { getAllMilestones, setMilestoneActive } from "@/lib/api/milestones";
 import { MilestoneWithSubject } from "@/types/milestone";
-import { ChevronRight, Flag } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { CalendarClock, Flag, Layers3, LockKeyhole, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -14,7 +14,6 @@ export default function MilestonePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>("");
   const [togglingId, setTogglingId] = useState<number | null>(null);
-  const router = useRouter();
 
   useEffect(() => {
     async function fetchMilestones() {
@@ -68,45 +67,97 @@ export default function MilestonePage() {
           </p>
         </div>
 
-        <div className="flex items-center justify-center mt-25">
-          <div className="flex flex-col items-center justify-center border-2 border-dashed w-200 h-130 border-gray-700 bg-white/5 rounded-2xl">
-            <div className="mt-10 p-5 bg-[#F59E0B]/20 rounded-2xl shadow-[0_0_15px_rgba(245,158,11,0.8),0_0_30px_rgba(245,158,11,0.4)]"><Flag className="text-[#F59E0B]" size={50} /></div>
-            <div className="flex flex-col items-center mt-10 gap-3">
-              <h1 className="text-white text-3xl font-bold-">No Milestones Yet</h1>
-              <p className="text-slate-500 text-md text-center">Add a Milestone to a Subject,<br /> then come back to activate it for XP and Streak.</p>
-            </div>
-            <div className="mt-10 flex flex-col items-center">
-              <button
-                className="w-56 p-3 bg-black flex items-center justify-center gap-2 text-white mb-10 text-lg font-bold cursor-pointer whitespace-nowrap rounded-2xl hover:bg-[#F59E0B] transition-all duration-300"
-                onClick={() => router.push("/dashboard/subjects")}
-              >
-                Go To Subjects <ChevronRight size={20} />
-              </button>
-              <p className="text-slate-500 text-sm bottom-6 relative">Small steps. Meaningful progress.</p>
-            </div>
-          </div>
+        <div className="mt-16">
+          <EmptyState
+            icon={Flag}
+            eyebrow="Define the next win"
+            title="Milestones make progress visible"
+            description="Open a subject and add its first milestone. You’ll be able to activate it here for XP and streak progress."
+            actionLabel="Choose a subject"
+            actionHref="/dashboard/subjects"
+            footnote="Small commitments create meaningful momentum."
+            shade="amber"
+          />
         </div>
       </div>
     );
 
   return (
-    <div className="ml-14 mt-2 mr-12">
-      <div className="mb-4">
-        <h1 className="header-text">Milestones</h1>
-        <p className="subheading-text">
-          Activate your milestones for next week. This week's contract is
-          locked.
-        </p>
-        <div className="text-gray-400 mt-10 text-lg flex shrink-0 items-center gap-2 mr-5">
-          Active: {milestones.filter((m) => m.is_active === true).length} of{" "}
-          {milestones.length}
-          <ActiveCapacityBar
-            active={milestones.filter((m) => m.is_active === true).length}
-            max={milestones.length}
-          />
+    <main className="mx-auto w-full max-w-7xl px-6 py-8">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] p-7 shadow-2xl shadow-black/20 sm:p-9">
+        <div aria-hidden="true" className="absolute -right-24 -top-36 size-96 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_38%)]" />
+
+        <div className="relative grid gap-8 lg:grid-cols-[1fr_360px] lg:items-end">
+          <div>
+            <div className="mb-5 grid size-12 place-items-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
+              <Flag className="size-5" />
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+              Weekly planning
+            </p>
+            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+              Choose next week's focus.
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-400">
+              Select the milestones that deserve your attention. Active milestones earn XP and contribute to your streak.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-white/8 bg-black/20 p-5">
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-slate-600">Selected</p>
+                <p className="mt-1 text-3xl font-semibold text-white">
+                  {milestones.filter((m) => m.is_active).length}
+                  <span className="ml-1 text-base font-normal text-slate-600">/ {milestones.length}</span>
+                </p>
+              </div>
+              <span className="grid size-11 place-items-center rounded-xl bg-cyan-400/10 text-cyan-300">
+                <Layers3 className="size-5" />
+              </span>
+            </div>
+            <ActiveCapacityBar
+              active={milestones.filter((m) => m.is_active).length}
+              max={milestones.length}
+            />
+          </div>
         </div>
+      </section>
+
+      <section className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/2.5 px-4 py-3">
+          <span className="grid size-9 place-items-center rounded-xl bg-violet-400/10 text-violet-300">
+            <LockKeyhole className="size-4" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-slate-300">This week is locked</p>
+            <p className="text-xs text-slate-600">Changes apply to the next weekly contract.</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/2.5 px-4 py-3">
+          <span className="grid size-9 place-items-center rounded-xl bg-amber-400/10 text-amber-300">
+            <CalendarClock className="size-4" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-slate-300">Plan intentionally</p>
+            <p className="text-xs text-slate-600">A shorter list makes the contract easier to keep.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mb-5 mt-10 flex items-end justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <Sparkles className="size-4 text-cyan-300" />
+            <h2 className="text-xl font-semibold text-white">Available milestones</h2>
+          </div>
+          <p className="mt-1 text-sm text-slate-500">Toggle milestones to shape next week&apos;s contract.</p>
+        </div>
+        <span className="text-xs text-slate-600">{milestones.length} total</span>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-2">
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {milestones.map((m) => (
           <MilestoneCard
             key={m.id}
@@ -116,6 +167,6 @@ export default function MilestonePage() {
           />
         ))}
       </div>
-    </div>
+    </main>
   );
 }

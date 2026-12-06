@@ -21,7 +21,7 @@ CREATE TABLE milestones (
 CREATE INDEX idx_milestones_subject_id ON milestones(subject_id);
 
 
--- TODO: Add life calender
+-- TODO: Add life Calendar
 
 
 CREATE TABLE milestone_goal_versions (
