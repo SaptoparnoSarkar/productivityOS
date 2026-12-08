@@ -217,9 +217,9 @@ export default function SubjectForm(props: Props) {
                         >
                           <SelectValue placeholder="Select Type" />
                         </SelectTrigger>
-                        <SelectContent position="popper" className="border-white/10 bg-[#1a1a24] text-white">
-                          <SelectItem value="completable">Completable</SelectItem>
-                          <SelectItem value="ongoing">Ongoing</SelectItem>
+                        <SelectContent position="popper" className="border-white/10 bg-[#1a1a24] text-white cursor-pointer ">
+                          <SelectItem value="completable" className="hover:bg-violet-500/20 cursor-pointer transition-colors">Completable</SelectItem>
+                          <SelectItem value="ongoing" className="hover:bg-violet-500/20 cursor-pointer transition-colors">Ongoing</SelectItem>
                         </SelectContent>
                       </Select>
                       <FieldDescription className="text-zinc-400">Completable subjects can be marked done.</FieldDescription>

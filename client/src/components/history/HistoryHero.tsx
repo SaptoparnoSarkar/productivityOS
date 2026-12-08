@@ -4,7 +4,7 @@ import { fetchCalendar } from "@/lib/api/history";
 import { isFutureDay, monthLabel, shiftMonth, todayKey } from "@/lib/history/date";
 import { dayQuerySchema, monthQuerySchema } from "@/schemas/history.schema";
 import { CalendarHistory } from "@/types/history";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import MonthSummary from "./MonthSummary";
@@ -16,15 +16,16 @@ export default function HistoryHero() {
     const router = useRouter();
     const searchParams = useSearchParams();
 
-    // Get's the month date
+    //Get's the month date
     const currentMonth = todayKey().slice(0, 7);
+    console.log(currentMonth);
     const todayDate = todayKey();
 
     const [data, setData] = useState<CalendarHistory | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string>("");
 
-    // Read the URL parameters
+    //Read the URL parameters
     const urlMonth = searchParams.get("month");
     const urlDate = searchParams.get("date");
 
@@ -46,6 +47,10 @@ export default function HistoryHero() {
     function goToMonth(delta: number) {
         const newMonth = shiftMonth(month, delta);
         router.push(`/dashboard/history?month=${newMonth}`)
+    }
+
+    function goToCurrentMonth() {
+        router.push(`/dashboard/history?month=${currentMonth}`)
     }
 
     function selectDate(date: string) {
@@ -71,16 +76,41 @@ export default function HistoryHero() {
     }, [month])
 
     return (
-        <main className="w-full lg:max-w-525 mx-auto">
-            <div className="flex items-center justify-end gap-3 mt-4 text-white">
-                <button type="button" onClick={() => goToMonth(-1)} aria-label="Previous month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-white/5 text-white cursor-pointer disabled:cursor-not-allowed disabled:text-slate-600">
-                    <ChevronLeft />
-                </button>
-                <span>{monthLabel(month)}</span>
-                <button type="button" onClick={() => goToMonth(+1)} disabled={isCurrentMonth} aria-label="Next month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-white/5 text-white cursor-pointer disabled:cursor-not-allowed disabled:text-slate-600">
-                    <ChevronRight />
-                </button>
-            </div>
+        <main className="mt-8 w-full">
+
+            <section className="flex flex-col gap-4 rounded-2xl border border-white/8 bg-white/2.5 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                    <span className="grid size-10 place-items-center rounded-xl bg-blue-400/10 text-blue-300">
+                        <CalendarDays className="size-4" />
+                    </span>
+                    <div>
+                        <p className="text-xs uppercase tracking-[0.14em] text-slate-600">Viewing month</p>
+                        <p className="mt-0.5 text-lg font-semibold text-white">{monthLabel(month)}</p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                    {!isCurrentMonth && (
+                        <button
+                            type="button"
+                            onClick={goToCurrentMonth}
+                            className="mr-1 inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/8 px-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white"
+                        >
+                            <RotateCcw className="size-3.5" />
+                            Current month
+                        </button>
+                    )}
+                    <button type="button" onClick={() => goToMonth(-1)} aria-label="Previous month" className="grid size-10 cursor-pointer place-items-center rounded-xl border border-white/8 bg-white/3 text-slate-400 transition hover:bg-white/[0.07] hover:text-white">
+                        <ChevronLeft className="size-4" />
+                    </button>
+                    <button type="button" onClick={() => goToMonth(+1)} disabled={isCurrentMonth} aria-label="Next month" className="grid size-10 cursor-pointer place-items-center rounded-xl border border-white/8 bg-white/3 text-slate-400 transition hover:bg-white/[0.07] hover:text-white disabled:cursor-not-allowed disabled:opacity-30">
+                        <ChevronRight className="size-4" />
+                    </button>
+                </div>
+            </section>
+
+
+
             {loading && <p className="text-slate-400">Loading...</p>}
             {error && <p className="text-red-500">{error}</p>}
             {isRightMonth && data && !loading && (

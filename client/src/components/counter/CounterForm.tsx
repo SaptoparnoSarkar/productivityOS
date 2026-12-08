@@ -28,7 +28,6 @@ export function CounterForm(props: Props) {
             : { target_value: 100, unit: props.mode === 'create' ? props.unit : "" },
     });
 
-
     return (
         <MilestoneFormShell
             step={2}
@@ -79,7 +78,7 @@ export function CounterForm(props: Props) {
                                             aria-invalid={fieldState.invalid}
                                             placeholder="e.g pages, problems, hours"
                                             autoComplete="off"
-                                            disabled={props.mode === "create"}
+                                            disabled={props.mode === "create" && props.unit !== ""}
                                             className="h-12 rounded-xl border-white/10 bg-white/[0.035] px-4 text-white placeholder:text-slate-600 focus-visible:border-amber-400/70 focus-visible:ring-amber-400/10 disabled:opacity-70"
                                         />
                                         {fieldState.invalid && (

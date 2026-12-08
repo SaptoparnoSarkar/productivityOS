@@ -14,6 +14,7 @@ import {
   AlarmCheck,
   ArrowRight,
   BookOpen,
+  CalendarRange,
   Clock,
   Flame,
   Layers3,
@@ -24,6 +25,7 @@ import {
 import { Greeting } from "./Greeting";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import HeatmapWidget from "./HeatmapWidget";
 
 export default function DashboardShell() {
   const [metricValue, setMetricValue] = useState<Dashboard>({
@@ -47,9 +49,9 @@ export default function DashboardShell() {
 
   return (
 
-    <main className="mx-auto w-full lg:max-w-[2300px] px-5 pb-12 pt-8 sm:px-8 lg:px-10">
+    <main className="mx-auto w-full lg:max-w-575 px-5 pb-12 pt-8 sm:px-8 lg:px-10">
       {/* Daily Command Center */}
-      <section className="relative overflow-hidden rounded-[24px] border border-violet-300/10 bg-[linear-gradient(120deg,rgba(124,58,237,0.15),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl border border-violet-300/10 bg-[linear-gradient(120deg,rgba(124,58,237,0.15),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-8">
         <div className="absolute -right-16 -top-24 size-72 rounded-full bg-violet-500/10 blur-[80px]" />
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -162,13 +164,19 @@ export default function DashboardShell() {
             <XpRankWidget />
           </Widget>
 
+          <Widget title="Heatmap" icon={CalendarRange} eyebrow="When you show up">
+            <HeatmapWidget />
+          </Widget>
+
           <Widget title="Active Weakness" icon={UnlinkIcon} eyebrow="What are you improving">
             <WeaknessWidget />
           </Widget>
 
-          <Widget title="Pomodoro" icon={Clock} eyebrow="Protect your attention">
+          {/* <Widget title="Pomodoro" icon={Clock} eyebrow="Protect your attention">
             <PomodoroWidget />
-          </Widget>
+          </Widget> */}
+
+
           <Widget title="Hall of Fame" icon={Trophy} eyebrow="Wins worth remembering">
             <ShowcaseWidget />
           </Widget>

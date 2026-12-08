@@ -4,7 +4,7 @@ import Link from "next/link";
 export function SubjectListView({ subjects }: { subjects: Subject[] }) {
   if (!subjects || subjects.length === 0)
     return (
-      <div className="flex flex-col items-center justify-center gap-5 h-40">
+      <div className="flex flex-col items-center justify-center gap-5">
         <p className="text-white font-bold cursor-default">No subjects yet</p>
         <Link href={"/dashboard/subjects/new"} className="btn-primary">
           + Add Subject

@@ -23,7 +23,7 @@ export function Widget(props: WidgetProps) {
 
   return (
     <div
-      className={`group relative min-h-[260px] overflow-hidden rounded-2xl border border-white/[0.07] bg-white/2.5 transition-colors hover:border-white/11 hover:bg-white/[0.035]`}
+      className={`group relative min-h-[300px] overflow-hidden rounded-2xl border border-white/[0.07] bg-white/2.5 transition-colors hover:border-white/11 hover:bg-white/[0.035]`}
       ref={cardRef}
       onPointerMove={handlePointerMove}
     >

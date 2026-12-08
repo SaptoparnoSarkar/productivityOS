@@ -1,3 +1,4 @@
+import { invalidateStreakCount } from "../cache/streak.cache.js";
 import {
   dbCreateChecklistItem,
   dbDeleteChecklistItem,
@@ -26,7 +27,7 @@ export async function createChecklistItem(
   const checklist = await dbCreateChecklistItem(
     milestoneId,
     userId,
-    input.label
+    input.label,
   );
   if (!checklist) {
     throw new NotFoundError("Milestone Not Found");
@@ -101,6 +102,7 @@ export async function updateChecklistItem(
       currentChecklist.subject_id,
       milestoneId,
     );
+    await invalidateStreakCount(userId);
 
     //This is for daily minimum xp reward fires once.
     const hasDailyGoal = currentChecklist.daily_minimum != null;
@@ -118,7 +120,6 @@ export async function updateChecklistItem(
         );
       }
     }
-
   }
   return updatedChecklist;
 }

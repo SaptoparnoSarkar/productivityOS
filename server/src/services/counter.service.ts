@@ -1,3 +1,4 @@
+import { invalidateStreakCount } from "../cache/streak.cache.js";
 import {
   dbCreateCounter,
   dbGetCounterByMilestoneId,
@@ -56,7 +57,6 @@ export async function updateCounter(
   userId: number,
   input: UpdateCounterInput,
 ) {
-  
   const updatedCounter = await dbUpdateCounter(milestoneId, userId, input);
   if (!updatedCounter) {
     throw new NotFoundError("Counter Not Found");
@@ -88,12 +88,13 @@ export async function incrementCounter(
   // 3. update value
   const updatedCounter = await dbIncrementCounter(milestoneId, userId, delta);
 
-  // 4. Reward what really happended, not what was requested. (This is for when increment of zero)
+  // 4. Reward what really happend, not what was requested. (This is for when increment of zero)
   const realDelta = updatedCounter.current_value - currentCounter.current_value;
 
   if (realDelta !== 0) {
     // 5. Update the daily progress table (which determines your weekly streak)
     const row = await upsertDailyProgress(userId, milestoneId, realDelta);
+    await invalidateStreakCount(userId);
 
     // 6.Reward per-tick/per-increment XP
     const xp = realDelta * 5;

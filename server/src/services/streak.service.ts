@@ -1,5 +1,6 @@
 import {
   getCachedStreakCount,
+  invalidateStreakCount,
   setCachedStreakCount,
 } from "../cache/streak.cache.js";
 import {
@@ -10,7 +11,9 @@ import {
 import { deriveStreakCount } from "../utils/streak.utils.js";
 
 export async function createStreakContract(userId: number) {
-  return await dbCreateStreakContract(userId);
+  const contract = await dbCreateStreakContract(userId);
+  await invalidateStreakCount(userId);
+  return contract;
 }
 
 export async function getTodayContractStatus(userId: number) {

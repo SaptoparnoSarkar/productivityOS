@@ -6,16 +6,17 @@ import { getXpLog } from "@/lib/api/xp";
 import { cn } from "@/lib/utils";
 import { WeekResponse } from "@/types/streak";
 import { XpLogResponse } from "@/types/xp";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  Calendar,
-  CalendarDaysIcon,
+  Activity,
+  CalendarDays,
   CalendarRange,
   ChevronLeft,
   ChevronRight,
+  Flame,
   Flag,
-  FlameIcon,
-  ListChecks,
   LucideIcon,
+  Sparkles,
   SquareCheckBig,
   Tally5,
   Timer,
@@ -25,112 +26,190 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-// EVENT CONFIG
-const EVENT_CONFIG: Record<string, { icon: LucideIcon, label: string, badgeClass: string, iconClass: string }> = {
-  daily_completion: { icon: CalendarDaysIcon, label: "Daily_Completion", badgeClass: "border border-purple-400/30 bg-purple-400/20 p-3 rounded-md", iconClass: "text-purple-400" },
-  subject_completion: { icon: Trophy, label: "Subject_Completion", badgeClass: "border border-yellow-400/30 bg-yellow-400/20 p-3 rounded-md", iconClass: "text-yellow-400" },
-  decay: { icon: TrendingDown, label: "Decay", badgeClass: "border border-red-400/30 bg-red-400/20 p-3 rounded-md", iconClass: "text-red-400" },
-  pomodoro_session: { icon: Timer, label: "Pomodoro Session", badgeClass: "border border-blue-400/30 bg-blue-400/20 p-3 rounded-md", iconClass: "text-blue-400" },
-  weekly_completion: { icon: CalendarRange, label: "Weekly Completion", badgeClass: "border border-green-400/30 bg-green-400/20 p-3 rounded-md", iconClass: "text-green-400" },
-  checklist_tick: { icon: SquareCheckBig, label: "Checklist Tick", badgeClass: "border border-pink-400/30 bg-pink-400/20 p-3 rounded-md", iconClass: "text-pink-400" },
-  counter_tick: { icon: Tally5, label: "Counter Tick", badgeClass: "border border-pink-400/30 bg-pink-400/20 p-3 rounded-md", iconClass: "text-pink-400" },
-  per_tick: { icon: Zap, label: "Per Tick", badgeClass: "border border-pink-400/30 bg-pink-400/20 p-3 rounded-md", iconClass: "text-pink-400" }
-}
+const EVENT_CONFIG: Record<
+  string,
+  { icon: LucideIcon; label: string; iconClass: string; surfaceClass: string }
+> = {
+  daily_completion: {
+    icon: CalendarDays,
+    label: "Daily completion",
+    iconClass: "text-violet-300",
+    surfaceClass: "border-violet-400/20 bg-violet-400/10",
+  },
+  subject_completion: {
+    icon: Trophy,
+    label: "Subject completion",
+    iconClass: "text-amber-300",
+    surfaceClass: "border-amber-400/20 bg-amber-400/10",
+  },
+  decay: {
+    icon: TrendingDown,
+    label: "XP decay",
+    iconClass: "text-rose-300",
+    surfaceClass: "border-rose-400/20 bg-rose-400/10",
+  },
+  pomodoro_session: {
+    icon: Timer,
+    label: "Pomodoro session",
+    iconClass: "text-blue-300",
+    surfaceClass: "border-blue-400/20 bg-blue-400/10",
+  },
+  weekly_completion: {
+    icon: CalendarRange,
+    label: "Weekly completion",
+    iconClass: "text-emerald-300",
+    surfaceClass: "border-emerald-400/20 bg-emerald-400/10",
+  },
+  checklist_tick: {
+    icon: SquareCheckBig,
+    label: "Checklist item",
+    iconClass: "text-pink-300",
+    surfaceClass: "border-pink-400/20 bg-pink-400/10",
+  },
+  counter_tick: {
+    icon: Tally5,
+    label: "Counter progress",
+    iconClass: "text-cyan-300",
+    surfaceClass: "border-cyan-400/20 bg-cyan-400/10",
+  },
+  per_tick: {
+    icon: Zap,
+    label: "Progress reward",
+    iconClass: "text-fuchsia-300",
+    surfaceClass: "border-fuchsia-400/20 bg-fuchsia-400/10",
+  },
+};
 
-const EVENTS_WITHOUT_MILESTONE: string[] = [
+const EVENTS_WITHOUT_MILESTONE = new Set([
   "subject_completion",
   "decay",
   "pomodoro_session",
-  "weekly_completion"
-]
+  "weekly_completion",
+]);
 
+const WINDOW_SIZE = 5;
+
+function getPageWindow(currentPage: number, totalPages: number) {
+  const halfWindow = Math.floor(WINDOW_SIZE / 2);
+  let start = Math.max(1, currentPage - halfWindow);
+  const end = Math.min(totalPages, start + WINDOW_SIZE - 1);
+
+  const pages: number[] = [];
+  for (let page = start; page <= end; page++) {
+    pages.push(page);
+  }
+  return pages;
+}
 
 export default function XpLogPage() {
   const [data, setData] = useState<XpLogResponse | null>(null);
   const [streakData, setStreakData] = useState<WeekResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string>("");
-
-  // Pagination
+  const [error, setError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     setError("");
     setLoading(true);
+
     async function fetchData() {
       try {
         const result = await getXpLog(currentPage);
         const streak = await streakWeek();
         setData(result);
         setStreakData(streak);
-      } catch (error) {
-        setError(
-          error instanceof Error ? error.message : "Something went wrong",
-        );
+      } catch (fetchError) {
+        setError(fetchError instanceof Error ? fetchError.message : "Something went wrong");
       } finally {
         setLoading(false);
       }
     }
+
     fetchData();
   }, [currentPage]);
 
-
-  if (loading)
-    return <div className="text-center text-slate-500">Loading Xp Log...</div>;
-  if (error) return <div className="text-center text-red-500">{error}</div>;
-  if (!data) return null;
-
-  const { events, totalPages, totalXp, totalXpToday, totalCount } = data.log;
-
-  //Sliding Window Pagination
-  const WINDOW_SIZE = 5;
-  function getPageWindow(
-    currentPage: number,
-    totalPages: number,
-    windowSize: number,
-  ) {
-    const halfWindow = Math.floor(windowSize / 2);
-    let start = Math.max(1, currentPage - halfWindow);
-    const end = Math.min(totalPages, start + windowSize - 1);
-
-    if (end - start + 1 < windowSize) {
-      start = Math.max(1, end - windowSize + 1);
-    }
-
-    const pages = [];
-
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-
-    return pages;
-  }
-
-  const pageNumbers = getPageWindow(currentPage, totalPages, WINDOW_SIZE);
-
-  if (events.length === 0) {
+  if (loading) {
     return (
-      <div className="ml-14 mt-2 mr-12 mb-10">
-        <div className="flex items-center justify-between gap-6">
-          <div>
-            <h1 className="header-text">XP Log</h1>
-            <p className="subheading-text">
-              Track every point earned on your productivity journey.
-            </p>
-          </div>
-          <div className="flex h-fit gap-2">
-            <span className="flex gap-2 rounded-2xl border border-slate-600/20 bg-white/8 p-2 text-white">
-              <span className="w-3 rounded-sm bg-purple-500" />
-              Total XP: <strong className="text-purple-400">{totalXp}</strong>
-            </span>
-            <span className="flex gap-2 rounded-2xl border border-slate-600/20 bg-white/8 p-2 text-white">
-              <span className="w-3 rounded-sm bg-green-500" />
-              Today: <strong className="text-green-400">{totalXpToday}</strong>
-            </span>
+      <main className="mx-auto w-full max-w-7xl px-6 py-8">
+        <div className="animate-pulse rounded-[30px] border border-white/[0.07] bg-white/2.5 p-9">
+          <div className="h-3 w-24 rounded-full bg-white/10" />
+          <div className="mt-5 h-14 w-2/5 rounded-xl bg-white/10" />
+          <div className="mt-4 h-4 w-1/2 rounded-full bg-white/[0.07]" />
+          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="h-24 rounded-2xl bg-white/5]" />
+            ))}
           </div>
         </div>
+      </main>
+    );
+  }
 
-        <div className="mt-16">
+  if (error) {
+    return (
+      <main className="mx-auto grid min-h-[60vh] w-full max-w-7xl place-items-center px-6 py-8">
+        <div className="max-w-md rounded-2xl border border-red-400/20 bg-red-400/[0.07] p-6 text-center">
+          <p className="font-semibold text-red-300">XP activity could not be loaded</p>
+          <p className="mt-2 text-sm leading-6 text-slate-500">{error}</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!data) return null;
+
+  const { events, totalPages, totalXp, totalXpToday, totalCount, limit } = data.log;
+  const pageNumbers = getPageWindow(currentPage, totalPages);
+  const firstEvent = totalCount === 0 ? 0 : (currentPage - 1) * limit + 1;
+  const lastEvent = Math.min(currentPage * limit, totalCount);
+  const streak = streakData?.streak ?? 0;
+
+  return (
+    <main className="mx-auto w-full max-w-7xl px-6 py-8">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] p-7 shadow-2xl shadow-black/20 sm:p-9">
+        <div aria-hidden="true" className="absolute -right-24 -top-36 size-96 rounded-full bg-emerald-500/12 blur-3xl" />
+        <div aria-hidden="true" className="absolute -left-24 bottom-0 size-72 rounded-full bg-violet-500/10 blur-3xl" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_38%)]" />
+
+        <div className="relative">
+          <div className="mb-5 grid size-12 place-items-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+            <Zap className="size-5" />
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300/80">
+            Progress ledger
+          </p>
+          <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+            Every win leaves a trace.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-400">
+            A complete record of the focus sessions, milestones, and daily actions that are moving you forward.
+          </p>
+
+          <div className="mt-9 grid gap-3 sm:grid-cols-3">
+            {[
+              { label: "Lifetime XP", value: totalXp, suffix: "XP", icon: Sparkles, color: "bg-violet-400/10 text-violet-300" },
+              { label: "Earned today", value: totalXpToday, suffix: "XP", icon: Activity, color: "bg-emerald-400/10 text-emerald-300" },
+              { label: "Current streak", value: streak, suffix: streak === 1 ? "day" : "days", icon: Flame, color: "bg-amber-400/10 text-amber-300" },
+            ].map(({ label, value, suffix, icon: Icon, color }) => (
+              <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-black/15 p-4">
+                <span className={cn("grid size-10 place-items-center rounded-xl", color)}>
+                  <Icon className="size-4" />
+                </span>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.13em] text-slate-600">{label}</p>
+                  <p className="mt-1 text-xl font-semibold tabular-nums text-white">
+                    {value} <span className="text-sm font-normal text-slate-500">{suffix}</span>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {events.length === 0 ? (
+        <div className="mt-8">
           <EmptyState
             icon={Zap}
             eyebrow="Your progress ledger"
@@ -142,142 +221,135 @@ export default function XpLogPage() {
             shade="emerald"
           />
         </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="ml-14 mt-2 mr-12 mb-10 ">
-      {/* Header */}
-      <div className="mb-10 flex justify-between items-center">
-        <div>
-          <h1 className="header-text">XP Log</h1>
-          <p className="subheading-text">
-            Track all XP you've earned on your productivity journey.{" "}
-          </p>
-        </div>
-        <div className="flex gap-2 h-fit ">
-          <span className="border border-slate-600/20 p-2 rounded-2xl flex text-white gap-2 bg-white/8"><div className=" w-3 rounded-sm h-auto bg-purple-500" />Total XP: <p className="font-semibold text-purple-500">{totalXp}</p></span>
-          <span className="border border-slate-600/20 p-2 rounded-2xl flex text-white gap-2 bg-white/8"><div className=" w-3 rounded-sm h-auto bg-green-500" />Today: <p className="font-semibold text-green-500">{totalXpToday}</p></span>
-          <span className="border border-slate-600/20 p-2 rounded-2xl flex text-white gap-2 bg-white/8"><div className=" w-3 rounded-sm h-auto bg-yellow-500" />{streakData && streakData.streak > 0 ? `Streak: ${streakData.streak}` : "No Streak"}</span>
-
-        </div>
-      </div>
-
-      {/* Table Contents */}
-      <div className="border border-purple-300/20 rounded-2xl overflow-hidden mt-10 w-[70%] mx-auto">
-        {/* Table Header */}
-        <div className="grid grid-cols-[300px_160px_1fr_300px_105px] bg-white/8 px-6 py-6 text-sm font-medium text-slate-300">
-          <div className="flex items-center gap-2">
-            <ListChecks size={20} /> Source Event
-          </div>
-          <div className="flex items-center gap-2">
-            <Flag size={20} /> Milestone
-          </div>
-          <div className="flex items-center gap-2 col-start-4">
-            <Zap size={20} /> Amount
-          </div>
-          <div className="flex items-center gap-2">
-            <Calendar size={20} /> Date
-          </div>
-        </div>
-
-        {/* Table Row */}
-        <div>
-          {events.map((event) => {
-            const config = EVENT_CONFIG[event.type] ?? EVENT_CONFIG.per_tick;
-            const Icon = config.icon;
-            const hasNoMilestone = EVENTS_WITHOUT_MILESTONE.includes(event.type);
-            //Fallback for an event whose milestone is unavailable
-            let milestoneLabel = "Milestone unavailable";
-
-            if (hasNoMilestone) {
-              milestoneLabel = "Not applicable"
-            } else if (event.milestone_title !== null) {
-              milestoneLabel = event.milestone_title
-            }
-
-            return (
-              <div
-                key={event.id}
-                className="grid grid-cols-[300px_160px_1fr_260px_140px] px-6 py-4 items-center text-sm hover:bg-white/6 border border-slate-600/20 transition-colors text-white bg-white/2">
-
-                <div className="flex items-center gap-2">
-                  <span className={config.badgeClass}>
-                    <Icon size={20} className={config.iconClass} />
-                  </span>
-                  <span className={`${config.badgeClass} font-semibold text-xs`}>
-                    {config.label}
-                  </span>
-                </div>
-
-                <div className="uppercase">
-                  {milestoneLabel}
-                </div>
-
-                <div className={cn("flex items-center justify-center gap-2 py-1 w-18 rounded-lg border text-md font-semibold whitespace-nowrap col-start-4",
-                  event.amount > 0 ? "bg-green-300/10 border-green-300 text-green-300" : "bg-red-300/10 border-red-500 text-red-500",
-                )}>
-                  {event.amount > 0 ? `+${event.amount}` : event.amount} XP
-                  {event.multiplier_applied && (
-                    <span className="text-xs rounded-full px-2 flex items-center gap-1">
-                      <FlameIcon className="text-orange-400" /> 2x
-                    </span>
-                  )}
-                </div>
-
-                <div className="">{new Date(event.created_at).toLocaleDateString("en-US", { month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Pagination */}
-        <div className="flex flex-col items-center gap-3 bg-white/8 py-4">
-          <div className="flex items-center w-full justify-between px-5">
+      ) : (
+        <section className="mt-8 overflow-hidden rounded-[26px] border border-white/8 bg-[#111118]">
+          <div className="flex flex-col gap-3 border-b border-white/[0.07] px-6 py-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-sm text-slate-400">
-                {" "}
-                Showing {currentPage}-{totalPages} of {totalCount} events
-              </span>
+              <div className="flex items-center gap-2">
+                <Activity className="size-4 text-emerald-300" />
+                <h2 className="text-xl font-semibold text-white">Activity ledger</h2>
+              </div>
+              <p className="mt-1 text-sm text-slate-500">Your latest XP changes, newest first.</p>
             </div>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setCurrentPage((p) => p - 1)}
-                disabled={currentPage === 1}
-                className="disabled:text-slate-600 transition-colors hover:text-purple-400 cursor-pointer"
-              >
-                <ChevronLeft />
-              </button>
-
-              {pageNumbers.map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  onClick={() => setCurrentPage(num)}
-                  className={
-                    num === currentPage
-                      ? "border border-purple-500 bg-purple-400/10 rounded-[8] px-3 py-1 cursor-pointer text-white"
-                      : "text-slate-500 border border-purple-400/10 rounded-[8] px-3 py-1 cursor-pointer hover:bg-purple-400/20 transition-colors"
-                  }
-                >
-                  {num}
-                </button>
-              ))}
-
-              <button
-                type="button"
-                onClick={() => setCurrentPage((p) => p + 1)}
-                disabled={currentPage >= totalPages}
-                className="disabled:text-slate-600 transition-colors hover:text-purple-400 cursor-pointer text-white"
-              >
-                <ChevronRight />
-              </button>
-            </div>
+            <span className="text-xs text-slate-600">{totalCount.toLocaleString()} events recorded</span>
           </div>
-        </div>
-      </div>
-    </div>
+
+          <div className="hidden grid-cols-[1.4fr_1fr_140px_160px] gap-4 border-b border-white/6 bg-white/2 px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-slate-600 lg:grid">
+            <span>Source</span>
+            <span>Milestone</span>
+            <span>Amount</span>
+            <span>Date</span>
+          </div>
+
+          <div className="divide-y divide-white/6]">
+            {events.map((event, index) => {
+              const config = EVENT_CONFIG[event.type] ?? EVENT_CONFIG.per_tick;
+              const Icon = config.icon;
+              const hasNoMilestone = EVENTS_WITHOUT_MILESTONE.has(event.type);
+              const milestoneLabel = hasNoMilestone
+                ? "Not applicable"
+                : event.milestone_title ?? "Milestone unavailable";
+              const isPositive = event.amount > 0;
+
+              return (
+                <motion.div
+                  key={event.id}
+                  className="grid gap-4 px-6 py-5 transition-colors hover:bg-white/2.5 lg:grid-cols-[1.4fr_1fr_140px_160px] lg:items-center"
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.035, ease: "easeOut" }}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl border", config.surfaceClass)}>
+                      <Icon className={cn("size-4", config.iconClass)} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-slate-200">{config.label}</p>
+                      <p className="mt-0.5 text-xs text-slate-600">XP event #{event.id}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-sm text-slate-400">
+                    <Flag className="size-3.5 shrink-0 text-slate-600 lg:hidden" />
+                    <span className="truncate">{milestoneLabel}</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className={cn(
+                      "inline-flex items-center rounded-lg border px-2.5 py-1.5 text-sm font-semibold tabular-nums",
+                      isPositive
+                        ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+                        : "border-rose-400/20 bg-rose-400/10 text-rose-300",
+                    )}>
+                      {isPositive ? `+${event.amount}` : event.amount} XP
+                    </span>
+                    {event.multiplier_applied && (
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-amber-400/10 px-2 py-1.5 text-xs font-semibold text-amber-300">
+                        <Flame className="size-3" /> 2×
+                      </span>
+                    )}
+                  </div>
+
+                  <time className="text-sm text-slate-500" dateTime={event.created_at}>
+                    {new Date(event.created_at).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "2-digit",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </time>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <footer className="flex flex-col gap-4 border-t border-white/[0.07] bg-white/2 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-500">
+              Showing <span className="font-medium text-slate-300">{firstEvent}–{lastEvent}</span> of {totalCount.toLocaleString()} events
+            </p>
+
+            {totalPages > 1 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-label="Previous page"
+                  onClick={() => setCurrentPage((page) => page - 1)}
+                  disabled={currentPage === 1}
+                  className="grid size-9 cursor-pointer place-items-center rounded-lg border border-white/8] text-slate-400 transition hover:bg-white/6 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+
+                {pageNumbers.map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    className={cn(
+                      "grid size-9 cursor-pointer place-items-center rounded-lg border text-sm font-medium transition",
+                      page === currentPage
+                        ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-300"
+                        : "border-white/8 text-slate-500 hover:bg-white/6 hover:text-white",
+                    )}
+                  >
+                    {page}
+                  </button>
+                ))}
+
+                <button
+                  type="button"
+                  aria-label="Next page"
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                  disabled={currentPage >= totalPages}
+                  className="grid size-9 cursor-pointer place-items-center rounded-lg border border-white/8 text-slate-400 transition hover:bg-white/6 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+              </div>
+            )}
+          </footer>
+        </section>
+      )}
+    </main>
   );
 }
