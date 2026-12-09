@@ -8,7 +8,6 @@ export default function WeaknessPage() {
       <Suspense fallback={null}>
         <WeaknessHero />
       </Suspense>
-
     </main>
   )
 }
