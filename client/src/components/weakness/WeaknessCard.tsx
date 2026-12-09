@@ -3,7 +3,8 @@ import { deleteWeakness, resolveWeakness } from "@/lib/api/weakness";
 import { cn } from "@/lib/utils";
 import { Subject } from "@/types/subject";
 import { Weakness } from "@/types/weakness";
-import { Pencil, Trash } from "lucide-react";
+import { useReducedMotion, motion } from "framer-motion";
+import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, CircleAlert, Pencil, Trash } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 
@@ -15,6 +16,7 @@ type Props = {
 
 
 export default function WeaknessCard({ items, subjects, onChange }: Props) {
+
     async function handleResolve(weaknessId: number) {
         try {
             await resolveWeakness(weaknessId);
@@ -37,38 +39,91 @@ export default function WeaknessCard({ items, subjects, onChange }: Props) {
         }
     }
 
+    const isResolved = items.status === "resolved";
+    const subjectName = items.subject_id ? subjects.find((subject) => subject.id === items.subject_id)?.title ?? "Unknown Subject" : "No Subject";
+    const reduceMotion = useReducedMotion();
+
+
     return (
-        <div className={cn("border border-slate-500/50 rounded-2xl p-4.5 h-90 bg-white/5 flex flex-col hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1 active:translate-y-0", items.status === "resolved" ? "bg-green-500/10" : "")}>
-            <div className="flex items-center justify-between">
-                <h3 className="text-[30px] font-bold text-white truncate">{items.title}</h3>
-                <div className={cn("flex items-center gap-2 p-3 border border-slate-500/50 rounded-2xl", items.status === "active" ? "text-orange-300 font-bold bg-orange-500/40 " : "text-green-300 font-bold bg-green-500/40 ")}>
-                    {items.status === "active" ? (
-                        <span>Active</span>
-                    ) : (
-                        <span>Resolved</span>
-                    )}
+        <div>
+            <motion.article
+                initial={reduceMotion ? false : { opacity: 0, translateY: 20 }}
+                animate={{ opacity: 1, translateY: 0 }}
+                className={cn('group relative flex min-h-80 flex-col overflow-hidden rounded-2xl border p-5 transition duration-300 hover:-translate-y-0.5',
+                    isResolved ? "border-emerald-400/15 bg-emerald-400/3.5" : "border-white/8 bg-rose/2.5 hover:border-rose-400/20"
+                )}>
+
+                <div className={cn('absolute inset-x-0 top-8 h-px',
+                    isResolved
+                        ? "bg-linear-to-r from-transparent via-emerald-300/70 to-transparent"
+                        : "bg-linear-to-r from-transparent via-rose-300/50 to-transparent"
+                )} />
+
+                <div className="flex items-start justify-between gap-3">
+                    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
+                        isResolved ? "bg-emerald-400/10 text-emerald-300" : "bg-rose-400/10 text-rose-300"
+                    )}>
+                        {isResolved ? <CheckCircle2 className="size-3" /> : <CircleAlert className="size-3" />}
+                        {isResolved ? "Resolved" : "Active"}
+                    </span>
+
+                    <div className="flex gap-1">
+                        {!isResolved && (
+                            <Link
+                                aria-label="Edit Weakness"
+                                href={`/dashboard/weakness/${items.id}/edit`}
+                                className="grid size-8 place-items-center rounded-lg text-slate-600 transition hover:bg-white/6 hover:text-white"
+                            >
+                                <Pencil className="size-3.5" />
+                            </Link>
+                        )}
+                        <button
+                            type="button"
+                            aria-label="Delete weakness"
+                            className="grid size-8 cursor-pointer place-items-center rounded-lg text-slate-600 transition hover:bg-red-400/10 hover:text-red-300 "
+                            onClick={() => handleDelete(items.id)}
+                        >
+                            <Trash className="size-3.5" />
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <div className="mt-4 flex justify-between items-center">
-                <div className="bg-slate-500/50 w-fit rounded-md px-2 py-1 text-md text-white">{items.subject_id ? (subjects.find((s) => s.id === items.subject_id)?.title) : "No Subject"}</div>
-                <div className="flex gap-1">
-                    {items.status !== "resolved" && (<Link className="text-blue-700 bg-gray-700/30 rounded-lg p-2 flex gap-1 justify-center hover:bg-gray-600/50 transition duration-200" href={`/dashboard/weakness/${items.id}/edit`}><Pencil className="h-4 w-4" /></Link>)}
-                    <button type="button" className="text-red-700 bg-gray-700/30 rounded-lg p-2 flex gap-1 justify-center hover:bg-gray-600/50 transition duration-200 cursor-pointer" onClick={() => handleDelete(items.id)}><Trash className="h-4 w-4" /></button>
+                <h3 className="mt-5 truncate text-2xl font-semibold tracking-tight text-white">{items.title}</h3>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/4 px-2.5 py-1.5">
+                        <BookOpen className="size-3.5" />
+                        {subjectName}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/4 px-2.5 py-1.5">
+                        <CalendarDays className="size-3.5" />
+                        {new Date(items.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                    </span>
                 </div>
 
-            </div>
+                <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-500">
+                    {items.description || "No description yet. Open the journal to start documenting what you notice."}
+                </p>
 
-            <div className="mt-4 ml-1 text-sm text-slate-400 font-medium">
-                {items.description}
-            </div>
-
-            <div className="flex justify-between mt-auto">
-                <Link href={`/dashboard/weakness/${items.id}`} className="text-white py-4 px-2 bg-slate-500/20 rounded-2xl w-40 text-center cursor-pointer hover:bg-slate-500/70 transition-all duration-200">Notes</Link>
-                {items.status === "active" && (
-                    <button type="button" className="text-white py-4 px-2 bg-slate-500/20 rounded-2xl w-40 text-center cursor-pointer hover:bg-slate-500/70 transition-all duration-200" onClick={() => handleResolve(items.id)}>Mark Resolved</button>
-                )}
-            </div>
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/5 pt-5">
+                    <Link
+                        href={`/dashboard/weakness/${items.id}`}
+                        className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
+                    >
+                        Open Journal
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                    {
+                        !isResolved && (
+                            <button
+                                type="button"
+                                className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 text-xs text-emerald-300 font-semibold transition hover:bg-emerald-400/15"
+                            >
+                                Mark resolved
+                            </button>
+                        )
+                    }
+                </div>
+            </motion.article>
         </div>
     );
 }

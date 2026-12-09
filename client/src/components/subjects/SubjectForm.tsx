@@ -186,7 +186,9 @@ export default function SubjectForm(props: Props) {
                             ? 'text-red-400 font-medium'
                             : (field.value?.length || 0) >= 180
                               ? 'text-amber-400'
-                              : 'text-zinc-400'
+                              : (field.value?.length || 0) > 200
+                                ? 'text-red-500'
+                                : 'text-zinc-400'
                             }`}>
                             {field.value?.length || 0}/200 characters
                           </InputGroupText>

@@ -150,7 +150,7 @@ export default function WeaknessForm(props: Props) {
 
       <div className="bg-[#12121a]/90 p-6 sm:p-10 lg:p-12">
         <div className="mb-9">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/4 px-3 py-1.5 text-xs font-medium text-slate-300">
             <Dumbbell className="size-3.5 text-rose-300" />
             {mode === "create" ? "New weakness" : "Weakness settings"}
           </div>
@@ -197,24 +197,24 @@ export default function WeaknessForm(props: Props) {
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor={field.name} className="text-sm font-medium text-slate-200">Description <span className="text-slate-400">(optional)</span></FieldLabel>
-                    <InputGroup className="rounded-xl border-white/10 bg-white/[0.035] transition-colors focus-within:border-rose-400/70 focus-within:ring-2 focus-within:ring-rose-400/10">
+                    <InputGroup className="rounded-xl border-white/10 bg-white/[0.035] transition-colors has-[[data-slot=input-group-control]:focus-visible]:border-rose-400/70 has-[[data-slot=input-group-control]:focus-visible]:ring-rose-400/10">
                       <InputGroupTextarea
                         {...field}
                         id={field.name}
                         aria-invalid={fieldState.invalid}
                         placeholder='Enter description'
                         rows={6}
-                        maxLength={2000}
-                        className="min-h-24 resize-none p-4 text-white"
+                        maxLength={300}
+                        className="min-h-24 resize-none p-4 text-white "
                       />
                       <InputGroupAddon align="block-end" className="p-3">
-                        <InputGroupText className={`tabular-nums text-xs transition-colors ${(field.value?.length || 0) >= 2000 ?
-                          'text-red-400 font-medium' :
-                          (field.value?.length || 0) >= 1800
+                        <InputGroupText className={`tabular-nums text-xs transition-colors ${(field.value?.length || 0) === 300
+                          ? "text-red-400 font-medium"
+                          : (field.value?.length || 0) >= 280
                             ? "text-amber-400"
-                            : "text-slate-400"
-                          }  `}>
-                          {field.value?.length || 0} / 2000
+                            : "text-zinc-400"
+                          }`}>
+                          {field.value?.length || 0} / 300
                         </InputGroupText>
                       </InputGroupAddon>
                     </InputGroup>
