@@ -5,27 +5,28 @@ import { Showcase } from "@/types/showcase";
 import { listShowcase } from "@/lib/api/showcase";
 import { TotalSubjectHours } from "@/types/pomodoro";
 import { fetchTotalSubjectHours } from "@/lib/api/pomodoro";
-import Link from "next/link";
-import { ChevronRight, Medal } from "lucide-react";
+import { Award, BookCheck, ChevronRight, Clock3, Flame, Medal, Sparkles, Target, Trophy } from "lucide-react";
 import { GhostCard } from "./GhostCard";
 import EmptyState from "../ui/EmptyState";
+import { useReducedMotion, motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 
 export default function ShowcaseHero() {
+  const reduceMotion = useReducedMotion();
 
   const [showcase, setShowcase] = useState<Showcase[] | null>(null);
   const [totalHours, setTotalHours] = useState<TotalSubjectHours | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>("");
 
-  //Draggable Scroll Behaviour
+  //Draggable Scroll Behaviour for Trophy Case
   const drag = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
 
   useEffect(() => {
     async function fetch() {
       try {
-        const data = await listShowcase();
-        const total = await fetchTotalSubjectHours();
+        const [data, total] = await Promise.all([listShowcase(), fetchTotalSubjectHours()])
         setShowcase(data);
         setTotalHours(total);
       } catch (error) {
@@ -39,50 +40,145 @@ export default function ShowcaseHero() {
     fetch();
   }, []);
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>{error}</div>;
+  if (loading) return (
+    <div className="animate-pulse space-y-6">
+      <div className="h-64 rounded-[30px] border border-white/[0.07] bg-white/2.5" />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="h-[430px] rounded-[28px] border border-white/[0.07] bg-white/2.5" />
+        <div className="h-[430px] rounded-[28px] border border-white/[0.07] bg-white/2.5" />
+      </div>
+    </div>
+  );
+  if (error) return (
+    <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.07] p-5 text-sm text-red-300">
+      {error}
+    </div>
+  );
   if (!totalHours) return null;
-
+  let milestoneCount = 0;
+  let totalTrophyXp = 0;
+  for (const item of showcase ?? []) {
+    milestoneCount += item.milestone_count;
+    totalTrophyXp += item.total_xp;
+  }
+  const metrics = [
+    {
+      label: "Completed subjects",
+      value: showcase?.length ?? 0,
+      detail: "chapters archived",
+      icon: BookCheck,
+      color: "bg-violet-400/10 text-violet-300",
+    },
+    {
+      label: "Focus invested",
+      value: `${(totalHours.total_seconds / 3600).toFixed(1)}h`,
+      detail: "across all subjects",
+      icon: Clock3,
+      color: "bg-emerald-400/10 text-emerald-300",
+    },
+    {
+      label: "Milestones cleared",
+      value: milestoneCount,
+      detail: "meaningful checkpoints",
+      icon: Target,
+      color: "bg-blue-400/10 text-blue-300",
+    },
+    {
+      label: "Focus sessions",
+      value: totalHours.total_sessions,
+      detail: "blocks completed",
+      icon: Flame,
+      color: "bg-amber-400/10 text-amber-300",
+    },
+  ];
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] 2xl:grid-cols-[1fr_300px] gap-8 mt-6">
+    <div className="relative isolate">
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 top-0 -z-10 size-[430px] rounded-full bg-violet-500/1 blur-[120px]"
+        animate={reduceMotion ? undefined : { x: [0, -24, 0], y: [0, 18, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      />
 
-      {/* Stat Cards */}
-      <div className="flex flex-col gap-8">
-        <div className="grid grid-cols-2 2xl:grid-cols-4 gap-4">
-          <div className="border border-slate-700 bg-white/5 p-4 xl:p-5 rounded-2xl">
-            <h1 className="text-slate-500 text-xs xl:text-sm mb-1">COMPLETED SUBJECTS</h1>
-            <span className="text-white text-2xl xl:text-3xl font-bold">{showcase?.length ?? 0}</span>
-          </div>
-
-          <div className="border border-slate-700 bg-white/5 p-4 xl:p-5 rounded-2xl">
-            <h1 className="text-slate-500 text-xs xl:text-sm mb-1">TOTAL FOCUS HOURS</h1>
-            <p className="text-white text-2xl xl:text-3xl font-bold">
-              {(totalHours.total_seconds / 3600).toFixed(1)} hours
+      <section className="relative overflow-hidden rounded-[30px] border border-white/8 bg-[#101019]/90 px-6 py-7 shadow-2xl shadow-black/20 sm:px-8 lg:px-10 lg:py-9">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_0%,rgba(168,85,247,0.2),transparent_38%)]" />
+        <div className="relative flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
+          <div className="max-w-2xl">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/8 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">
+              <Sparkles className="size-3.5" />
+              Achievement archive
+            </div>
+            <h1 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              Proof of the work you finished.
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-400 sm:text-base">
+              Every completed subject becomes a permanent marker of the time,
+              discipline, and momentum you invested.
             </p>
           </div>
-
-          <div className="border border-slate-700 bg-white/5 p-4 xl:p-5 rounded-2xl">
-            <h1 className="text-slate-500 text-xs xl:text-sm mb-1">MILESTONE COUNT</h1>
-            <span className="text-white text-2xl xl:text-3xl font-bold">{showcase?.reduce((sum, s) => sum + s.milestone_count, 0) ?? 0}</span>
-          </div>
-
-          <div className="border border-slate-700 bg-white/5 p-4 xl:p-5 rounded-2xl">
-            <h1 className="text-slate-500 text-xs xl:text-sm mb-1">POMODORO SESSION</h1>
-            <span className="text-white text-2xl xl:text-3xl font-bold">{totalHours.total_sessions}
-              <p className="text-slate-500 text-xs mt-1">•all subjects combined </p>
+          <div className="flex items-center gap-4 rounded-2xl border border-white/8 bg-black/20 px-5 py-4">
+            <span className="grid size-12 place-items-center rounded-xl bg-amber-400/10 text-amber-300">
+              <Award className="size-5" />
             </span>
+            <div>
+              <p className="text-xs uppercase tracking-[0.13em] text-slate-500">Trophy XP</p>
+              <p className="mt-1 text-2xl font-semibold text-white">{totalTrophyXp.toLocaleString()}</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Trophy Section */}
-        <div className="w-full min-w-0 mt-20">
-          <h3 className="subheading-text text-xl">Trophy Case</h3>
+      {/* Metric Cards */}
+      <section className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {metrics.map((metric, index) => {
+          const Icon = metric.icon;
+          return (
+            <motion.div
+              key={metric.label}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.06 }}
+              className="flex items-center gap-4 rounded-2xl border border-white/8 bg-white/2.5 p-4"
+            >
+              <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", metric.color)}>
+                <Icon className="size-5" />
+              </span>
+
+              <div>
+                <p className="text-slate-500 text-xs uppercase">{metric.label}</p>
+                <div className="mt-1 flex items-baseline gap-2">
+                  <p className="text-2xl font-semibold text-white">{metric.value}</p>
+                  <p className="text-xs text-slate-600 2xl:block hidden">{metric.detail}</p>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })}
+      </section>
+
+
+
+
+      {/* Trophy Section */}
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <section className="min-w-0 rounded-[28px] border border-white/8 bg-white/2 p-5 sm:p-7">
+          <div className="flex items-end justify-between gap-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">Completed Chapters</p>
+              <h2 className="mt-2 text-2xl font-semibold text-white">Trophy Case</h2>
+              <p className="mt-2 text-sm text-slate-500">Drag to revisit the moments that moved you forward.</p>
+            </div>
+            <span className="rounded-full border border-white/7 bg-white/3 px-3 py-1.5 text-xs text-slate-500 sm:block hidden">
+              {showcase?.length ?? 0} collected
+            </span>
+          </div>
+
 
           {(!showcase || showcase.length === 0) ? (
-            <div className="mt-5">
+            <div className="mt-6">
               <EmptyState
-                icon={Medal}
+                icon={Trophy}
                 eyebrow="The story starts here"
                 title="Your hall of fame is waiting"
                 description="Complete a subject with at least one milestone and its story will be preserved here."
@@ -94,62 +190,51 @@ export default function ShowcaseHero() {
               />
             </div>
           ) : (
-            <div className="w-full relative mt-5">
-              <ol className="flex gap-6 overflow-x-auto pb-16 trophy-scroll cursor-grab select-none" onMouseDown={(e) => {
-                if (e.button !== 0) return;
-                drag.current = {
-                  active: true,
-                  startX: e.clientX,
-                  startScrollLeft: e.currentTarget.scrollLeft,
-                  moved: false,
-                };
-              }}
-                onMouseMove={(e) => {
-                  if (!drag.current.active) return;
-                  const distance = e.clientX - drag.current.startX;
-                  if (Math.abs(distance) > 5) drag.current.moved = true;
-                  e.currentTarget.scrollLeft = drag.current.startScrollLeft - distance;
-                }}
-                onMouseUp={() => { drag.current.active = false; }}
-                onMouseLeave={() => { drag.current.active = false; }}
-                onDragStart={(e) => e.preventDefault()}
-                onClickCapture={(e) => {
-                  if (drag.current.moved) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }
-                }}>
-                {showcase.map((item) => (
-                  <li className="relative shrink-0 w-85 snap-start" key={item.id}>
-                    <div className="relative block border 2xl:h-40 border-slate-700 rounded-2xl bg-white/5 p-5" draggable={false}>
-                      <Medal className="absolute top-3 right-3 h-5 w-5 text-purple-500" />
-                      <h3 className="text-white text-3xl">{item.subject_title}</h3>
-                      <div className="flex gap-2 text-white mt-8">
-                        <p className="bg-slate-700/60 rounded-md px-2 py-1 text-sm">{item.total_xp} XP</p>
-                        <p className="bg-slate-700/60 rounded-md px-2 py-1 text-sm">{item.milestone_count} milestone(s)</p>
-                        <p className="bg-slate-700/60 rounded-md px-2 py-1 text-sm">{(item.total_seconds / 3600).toFixed(1)} h</p>
+            <div className="relative mt-7 w-full">
+              <ol className="flex gap-5 pb-28 overflow-x-auto select-none cursor-grab"
+              >
+                {showcase.map((item, index) => (
+                  <li key={item.id} className="relative w-75 shrink-0 snap-start">
+                    <motion.div
+                      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: Math.min(index, 5) * 0.06 }}
+                      className="relative group flex flex-col min-h-[230px] overflow-hidden border border-violet-400/15 rounded-3xl bg-linear-to-br from-violet-500/1.3 via-white/3.5 to-transparent p-5 "
+                      draggable={false}
+                    >
+                      <div className="absolute -right-12 -top-12 size-36 rounded-full bg-violet-400/10 blur-3xl transition group-hover:bg-violet-400/20" />
+                      <div className="relative flex items-start justify-between gap-4">
+                        <span className="grid size-11 place-items-center rounded-xl border border-amber-400/15 bg-amber-400/10 text-amber-300">
+                          <Medal className="size-5" />
+                        </span>
+                        <span className="text-xs font-medium text-violet-300">#{(index + 1).toString().padStart(2, "0")}</span>
                       </div>
-                    </div>
+                      <h3 className="relative mt-7 text-2xl text-white line-clamp-2">{item.subject_title}</h3>
+                      <div className="relative mt-auto flex flex-warp gap-2 pt-5 text-xs">
+                        <p className="border border-white/[0.07] rounded-lg bg-black/20 px-2.5 py-1.5 text-slate-300">{item.total_xp.toLocaleString()} XP</p>
+                        <p className="border border-white/[0.07] rounded-lg bg-black/20 px-2.5 py-1.5 text-slate-300">{item.milestone_count} milestone</p>
+                        <p className="border border-white/[0.07] rounded-lg bg-black/20 px-2.5 py-1.5 text-slate-300">{(item.total_seconds / 3600).toFixed(1)}h</p>
+                      </div>
+                    </motion.div>
 
-                    <div className="absolute left-1/2 -bottom-1.75 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-b border-r border-slate-700 bg-[#19ec0ec6] " />
-                    <div className="absolute left-1/2 -bottom-10 -translate-x-1/2 h-3 w-3 rounded-full bg-purple-500 ring-4 ring-purple-500/20" />
-                    <time className="absolute left-1/2 -bottom-16 -translate-x-1/2 text-sm text-slate-400 whitespace-nowrap">
+                    <div className="absolute -bottom-[31px] left-1/2 size-3 -translate-x-1/2 rounded-full bg-violet-400 ring-4 ring-violet-400/15" />
+                    <time className="absolute -bottom-[60px] left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-slate-500">
                       {new Date(item.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
                     </time>
                   </li>
                 ))}
-
                 <GhostCard />
               </ol>
-              <div className="pointer-events-none absolute left-0 right-2 bottom-11.5 h-px bg-slate-600" /> <ChevronRight className="pointer-events-none absolute right-0 bottom-[46px] translate-y-1/2 h-4 w-4 text-slate-600" />
+
+              <div className="pointer-events-none absolute bottom-[51px] left-0 right-2 h-px bg-linear-to-r from-violet-400/40 via-white/10 to-transparent" />
+              <ChevronRight className="pointer-events-none absolute bottom-[51px] right-0 size-4 translate-y-1/2 text-slate-600" />
             </div>
           )}
-        </div>
+        </section>
+        <aside className="w-full min-w-0">
+          <XpBody />
+        </aside>
       </div>
-
-      <aside className="w-full">
-        <XpBody />
-      </aside>
     </div>
 
   )

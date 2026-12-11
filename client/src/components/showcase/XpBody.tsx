@@ -1,7 +1,7 @@
 "use client";
 import { getXpSummary } from "@/lib/api/xp";
 import { XpSummaryResponse } from "@/types/xp";
-import { Check, Shield } from "lucide-react";
+import { Check, ChevronUp, Crown, LockKeyhole, Shield, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function XpBody() {
@@ -18,7 +18,7 @@ export default function XpBody() {
 
       } catch (error) {
         setError(
-          error instanceof Error ? error.message : "Faild to load Xp data",
+          error instanceof Error ? error.message : "Failed to load Xp data",
         );
       } finally {
         setLoading(false);
@@ -49,58 +49,81 @@ export default function XpBody() {
     { name: "Napoleon", minXp: 300000 },
   ];
 
+  const currentIndex = RANKS.findIndex((item) => item.name === rank.name)
+  const nextRank = RANKS[currentIndex + 1];
+
   return (
-    <div className="flex flex-col gap-6 items-center">
-      <div className="border border-slate-700  bg-white/5 p-6 rounded-2xl w-full">
-        <h1 className="text-slate-400 ">TOTAL XP GAINED</h1>
-        <p className="text-3xl xl:text-4xl font-bold text-white">{totalXp.toLocaleString()} XP</p>
-        <div className="w-full h-2 bg-gray-600 rounded-full mt-3">
+    <div className="flex flex-col gap-4">
+      <section className="relative overflow-hidden  border border-violet-400/15 rounded-[28px] bg-linear-to-br from-violet-500/[0.14] via-white/3 to-transparent p-6">
+        <div className="absolute -right-12 -top-14 size-40 rounded-full bg-violet-400/15 blur-3xl" />
+        <div className="relative flex items-center justify-between">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">Lifetime experience</p>
+          <Sparkles className="size-4 text-amber-300" />
+        </div>
+        <p className="relative mt-5 text-4xl font-semibold tracking-tight text-white">{totalXp.toLocaleString()} <span className="text-base text-violet-300">XP</span></p>
+        <div className="relative mt-5 h-2 w-full overflow-hidden rounded-full bg-white/8">
           <div
-            className={`h-2 rounded-full ${progress.percent === 100 ? "bg-amber-500" : "bg-purple-600"}`}
+            className={`h-full rounded-full transition-[width] duration-700 ${progress.percent === 100 ? "bg-amber-400" : "bg-linear-to-r from-violet-500 to-fuchsia-400"}`}
             style={{ width: `${progress.percent}%` }}
           />
         </div>
-        <p className="text-slate-400 text-sm mt-3">
-          {progress.text} • {progress.percent}%
-        </p>
-      </div>
-      <div className="border border-slate-700 flex flex-col items-center bg-white/5 w-full [@media(min-width:1921px)]:mt-8  p-6 rounded-2xl ">
-        <h1 className="text-slate-400">RANK LADDER</h1>
-        <div className="rank-scroll mt-3">
+        <div className="relative mt-3 flex items-center justify-between gap-4 text-xs">
+          <span className="font-medium text-slate-300">{progress.text}</span>
+          <span className="tabular-nums text-slate-500">{progress.percent}%</span>
+        </div>
+        {nextRank && (
+          <p className="relative mt-5 flex items-center gap-2 border-t border-white/[0.07] pt-4 text-xs text-slate-500">
+            <ChevronUp className="size-3.5 text-violet-300" />
+            Next rank at {nextRank.minXp.toLocaleString()} XP
+          </p>
+        )}
+      </section>
+
+      <section className="rounded-[28px] border border-white/8 bg-white/2.5 p-5">
+        <div className="flex items-center justify-between px-1">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Rank journey</p>
+            <h2 className="mt-2 text-xl font-semibold text-white">{rank.name}</h2>
+          </div>
+          <span className="grid size-10 place-items-center rounded-xl bg-violet-400/10 text-violet-300">
+            <Crown className="size-4.5" />
+          </span>
+        </div>
+        <div className="mt-5 max-h-90 overflow-y-auto pr-1 [scrollbar-color:rgba(148,163,184,0.2)_transparent] [scrollbar-width:thin]">
           {RANKS.map((r) => {
             const isCurrent = r.name === rank.name;
             const isUnlocked = totalXp >= r.minXp;
             return (
               <div
                 key={r.name}
-                className={`relative flex items-center gap-3 rounded-lg py-2 pl-4 pr-2 mt-2 select-none ${isCurrent
-                  ? "bg-purple-500/10 ring-1 ring-purple-600/60 text-purple-200"
+                className={`relative mt-1 flex select-none items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${isCurrent
+                  ? "bg-violet-500/12 ring-1 ring-violet-400/25 text-violet-200"
                   : isUnlocked
-                    ? "text-white"
-                    : "text-slate-500/60"
+                    ? "text-slate-300"
+                    : "text-slate-600"
                   }`}
               >
                 <span>
                   {isUnlocked && !isCurrent && (
-                    <Check className="size-3.5 fill-white" />
+                    <Check className="size-3.5 text-emerald-400" />
                   )}
                   {isCurrent && (
-                    <Shield className="size-3.5 fill-purple-500 text-purple-400" />
+                    <Shield className="size-3.5 fill-violet-500 text-violet-300" />
                   )}
                   {!isUnlocked && (
-                    <span className="size-3 rounded-sm bg-slate-700/60" />
+                    <LockKeyhole className="size-3.5" />
                   )}
                 </span>
 
-                <span>{r.name}</span>
-                <span className="ml-auto tabular-nums">
+                <span className="font-medium">{r.name}</span>
+                <span className="ml-auto text-xs tabular-nums">
                   {r.minXp.toLocaleString()}
                 </span>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
