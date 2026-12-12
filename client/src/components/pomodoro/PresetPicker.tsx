@@ -20,12 +20,13 @@ export function PresetPicker({ value, onChange, disabled = false }: Props) {
     setStart((s) => Math.min(MAX_START, Math.max(0, s + dir * STEP)));
   const visible = PRESETS.slice(start, start + WINDOW);
   return (
-    <div className="w-full whitespace-nowrap flex items-center justify-center pb-4">
+    <div className="flex w-full items-center gap-1 whitespace-nowrap">
       <button
         type="button"
         onClick={() => shift(-1)}
         disabled={disabled || start === 0}
-        className="p-2 rounded-full text-white disabled:opacity-30"
+        aria-label="Previous focus presets"
+        className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-white/[0.07] text-slate-400 transition hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
       >
         <ChevronLeft size={18} />
       </button>
@@ -37,10 +38,10 @@ export function PresetPicker({ value, onChange, disabled = false }: Props) {
           onClick={() => onChange(p.seconds)}
           disabled={disabled}
           className={cn(
-            " py-2 px-4 rounded-2xl transition duration-75 border border-white/40 text-white disabled:cursor-not-allowed cursor-pointer mr-2",
+            "min-w-0 flex-1 cursor-pointer rounded-xl border px-2 py-2.5 text-sm transition disabled:cursor-not-allowed",
             p.seconds === value
-              ? "bg-[linear-gradient(135deg,_rgb(230,_195,_138),_rgb(212,_122,_122))] border-[#e6c38a]/85 text-black font-semibold"
-              : "bg-transparent hover:scale-105 hover:bg-gray-600",
+              ? "border-violet-400/30 bg-violet-400/15 font-semibold text-violet-200 shadow-[0_0_20px_rgba(139,92,246,0.08)]"
+              : "border-white/8 bg-white/2 text-slate-400 hover:border-white/[0.14] hover:bg-white/5 hover:text-white",
           )}
         >
           <p className="whitespace-nowrap">{p.minutes}m</p>
@@ -50,7 +51,8 @@ export function PresetPicker({ value, onChange, disabled = false }: Props) {
         type="button"
         onClick={() => shift(+1)}
         disabled={disabled || start === MAX_START}
-        className="p-2 rounded-full text-white disabled:opacity-30"
+        aria-label="Next focus presets"
+        className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-white/[0.07] text-slate-400 transition hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
       >
         <ChevronRight size={18} />
       </button>

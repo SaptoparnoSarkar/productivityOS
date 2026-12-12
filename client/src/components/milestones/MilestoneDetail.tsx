@@ -93,7 +93,7 @@ export default function MilestoneDetail() {
           <div className="min-w-0">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/80">Milestone</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-slate-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300">
                 <TypeIcon className="size-3 text-amber-300" />
                 {typeLabel}
               </span>
@@ -118,7 +118,7 @@ export default function MilestoneDetail() {
             <Link
               href={`/dashboard/subjects/${subjectId}/milestones/${milestoneId}/edit`}
               aria-label="Edit milestone"
-              className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 transition hover:border-amber-400/30 hover:bg-amber-400/10 hover:text-amber-300"
+              className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/30 hover:bg-amber-400/10 hover:text-amber-300"
             >
               <Edit2 className="size-4" />
             </Link>
@@ -127,7 +127,7 @@ export default function MilestoneDetail() {
               aria-label="Delete milestone"
               onClick={handleDelete}
               disabled={deleting}
-              className="grid size-10 cursor-pointer place-items-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 transition hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="grid size-10 cursor-pointer place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {deleting ? <Loader className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
             </button>
@@ -149,7 +149,6 @@ export default function MilestoneDetail() {
         )}
       </section>
 
-
       {pendingGoals && (
         <div className="flex items-start gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.07] p-4">
           <Clock3 className="mt-0.5 size-4 shrink-0 text-amber-300" />
@@ -157,12 +156,12 @@ export default function MilestoneDetail() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">Scheduled changes, effective next week</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {pendingGoals.daily_minimum != null && (
-                <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300">
+                <span className="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 text-xs text-slate-300">
                   Daily: {pendingGoals.daily_minimum} {pendingGoals.daily_minimum_unit}
                 </span>
               )}
               {pendingGoals.weekly_minimum != null && (
-                <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300">
+                <span className="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 text-xs text-slate-300">
                   Weekly: {pendingGoals.weekly_minimum} {pendingGoals.weekly_minimum === 1 ? "day" : "days"}
                 </span>
               )}
@@ -170,8 +169,6 @@ export default function MilestoneDetail() {
           </div>
         </div>
       )}
-
-
     </main>
-  );
+  )
 }

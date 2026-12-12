@@ -237,7 +237,7 @@ export default function SubjectForm(props: Props) {
                   name="has_pomodoro"
                   control={form.control}
                   render={({ field, fieldState }) => (
-                    <Field className={`rounded-xl border border-white/10 bg-white/[0.025] ${field.value ? "bg-green-500/50" : ""}  p-4`} orientation="horizontal" data-invalid={fieldState.invalid}>
+                    <Field className={`rounded-xl border border-white/10 bg-white/[0.025] ${field.value ? "bg-green-500/20" : ""}  p-4`} orientation="horizontal" data-invalid={fieldState.invalid}>
 
                       <FieldLabel className="text-sm font-medium text-slate-200" htmlFor={field.name}>Enable Pomodoro<span className="text-slate-500">(optional)</span></FieldLabel>
 
