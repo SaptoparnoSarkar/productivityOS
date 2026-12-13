@@ -157,16 +157,17 @@ export async function dbGetMilestoneStats(subjectId: number, userId: number) {
     `SELECT COUNT(*)::int AS total,
             COUNT(*) FILTER (
               WHERE(m.type = 'counter' AND mc.current_value >= mc.target_value)
-                OR (m.type = 'checklist' AND k.items > 0 AND k.ticked = k.items)
+                OR (m.type = 'checklist' AND cl.target_count > 0 AND k.ticked >= cl.target_count)
             )::int AS done
       FROM milestones m
       JOIN subjects s ON m.subject_id = s.id
       LEFT JOIN milestone_counters mc ON mc.milestone_id = m.id
-      LEFT JOIN (SELECT milestone_id,
-              COUNT(*) AS items,
+      LEFT JOIN (
+        SELECT milestone_id,
               COUNT(*) FILTER (WHERE is_done) AS ticked
-            FROM milestone_checklist_items GROUP BY milestone_id)k
+            FROM milestone_checklist_items GROUP BY milestone_id) AS k
             ON k.milestone_id = m.id
+      LEFT JOIN milestone_checklists cl ON cl.milestone_id = m.id
       WHERE m.subject_id = $1 AND s.user_id = $2
 
     `,
