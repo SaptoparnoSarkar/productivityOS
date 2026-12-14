@@ -20,6 +20,15 @@ import {
 import { formatZodError } from "../utils/zod.utils.js";
 
 export async function authRoutes(fastify: FastifyInstance) {
+  const checkEmailLimit = fastify.createRateLimit({
+    max: 5,
+    timeWindow: "5 mins",
+    keyGenerator: (request) => {
+      const email = request.body as { email: string };
+      return email.email.toLowerCase();
+    },
+  });
+
   //Sign-up  /auth/signup
   fastify.post("/auth/signup", async (request, reply) => {
     const result = signupSchema.safeParse(request.body);
@@ -74,6 +83,12 @@ export async function authRoutes(fastify: FastifyInstance) {
           .send({ message: formatZodError(result.error) });
       }
 
+      const check = await checkEmailLimit(request);
+      if (!check.isAllowed && check.isExceeded) {
+        return reply
+          .status(429)
+          .send({ message: "Limit Exceeded. Try again later." });
+      }
       const response = await loginUser(result.data.email, result.data.password);
 
       reply.setCookie("access_token", response.token, ACCESS_TOKEN_OPTIONS);
