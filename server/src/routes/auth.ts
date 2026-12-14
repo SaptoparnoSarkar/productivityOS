@@ -63,23 +63,29 @@ export async function authRoutes(fastify: FastifyInstance) {
   });
 
   //Sign-in  /auth/signin
-  fastify.post("/auth/signin", async (request, reply) => {
-    const result = signinSchema.safeParse(request.body);
-    if (!result.success) {
-      return reply.status(400).send({ message: formatZodError(result.error) });
-    }
+  fastify.post(
+    "/auth/signin",
+    { config: { rateLimit: { max: 5, timeWindow: "5 mins" } } },
+    async (request, reply) => {
+      const result = signinSchema.safeParse(request.body);
+      if (!result.success) {
+        return reply
+          .status(400)
+          .send({ message: formatZodError(result.error) });
+      }
 
-    const response = await loginUser(result.data.email, result.data.password);
+      const response = await loginUser(result.data.email, result.data.password);
 
-    reply.setCookie("access_token", response.token, ACCESS_TOKEN_OPTIONS);
-    reply.setCookie(
-      "refresh_token",
-      response.refreshToken,
-      REFRESH_TOKEN_OPTIONS,
-    );
+      reply.setCookie("access_token", response.token, ACCESS_TOKEN_OPTIONS);
+      reply.setCookie(
+        "refresh_token",
+        response.refreshToken,
+        REFRESH_TOKEN_OPTIONS,
+      );
 
-    return reply.status(200).send({ message: "User Logged In Successfully" });
-  });
+      return reply.status(200).send({ message: "User Logged In Successfully" });
+    },
+  );
 
   //Refresh-Token /auth/refresh-token
   fastify.post("/auth/refresh-token", async (request, reply) => {

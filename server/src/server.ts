@@ -6,6 +6,7 @@ import fastifyCookie from "@fastify/cookie";
 import authMiddleware from "./middleware/auth.middleware.js";
 import { AppError } from "./utils/errors.js";
 import fastifyCors from "@fastify/cors";
+import type { FastifyError } from "fastify";
 
 // Routes
 import { authRoutes } from "./routes/auth.js";
@@ -21,6 +22,7 @@ import { checklistItemRoutes } from "./routes/checklistItem.js";
 import { counterRoutes } from "./routes/counter.js";
 import { subjectRoutes } from "./routes/subject.js";
 import { historyRoutes } from "./routes/history.js";
+import fastifyRateLimit from "@fastify/rate-limit";
 
 //Fastify Instance
 const fastify = Fastify({ logger: true });
@@ -55,9 +57,14 @@ const start = async () => {
     fastify.log.info("fastify cookie plugin check");
 
     //Global Error Handler Class
-    fastify.setErrorHandler((err, req, reply) => {
+    fastify.setErrorHandler<FastifyError>((err, req, reply) => {
       if (err instanceof AppError) {
         return reply.status(err.statusCode).send({ message: err.message });
+      }
+      if (err.statusCode === 429) {
+        return reply
+          .status(429)
+          .send({ message: "You hit the rate limit. Slow Down." });
       }
       req.log.error(err);
       return reply.status(500).send({ message: "Internal Server Error" });
@@ -66,6 +73,11 @@ const start = async () => {
     //Register Middleware
     await fastify.register(authMiddleware);
     fastify.log.info("auth middleware check");
+
+    //Register Limiter
+    await fastify.register(fastifyRateLimit, {
+      global: false,
+    });
 
     //Register routes
     await fastify.register(authRoutes);
