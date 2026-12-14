@@ -98,7 +98,7 @@ export async function dbRecentSubjects(userId: number, limit: number) {
     `SELECT * FROM subjects s
         WHERE s.user_id = $1
         AND s.status = 'pending'
-        ORDER BY created_at DES
+        ORDER BY created_at DESC
         LIMIT $2`,
     [userId, limit],
   );
