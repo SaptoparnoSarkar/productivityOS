@@ -2,9 +2,8 @@ import path from "path";
 import fs from "fs";
 import { pool } from "../config/db.js";
 
-// Only run migrations numbered 001 -> 015
+// Only run migrations numbered 001 -> till last file
 const FIRST = 1;
-const LAST = 15;
 
 async function runMigrations() {
   const migrationsDir = path.join(import.meta.dirname, "migrations");
@@ -14,7 +13,7 @@ async function runMigrations() {
     .filter((f) => /^\d{3}_.+\.sql$/.test(f))
     .filter((f) => {
       const n = parseInt(f.slice(0, 3), 10);
-      return n >= FIRST && n <= LAST;
+      return n >= FIRST;
     })
     .sort();
 
@@ -28,7 +27,7 @@ async function runMigrations() {
       )
     `);
     const { rows } = await client.query<{ filename: string }>(
-      "SELECT filename FROM schema_migrations"
+      "SELECT filename FROM schema_migrations",
     );
     const applied = new Set(rows.map((r) => r.filename));
 
@@ -46,7 +45,7 @@ async function runMigrations() {
         await client.query(sql);
         await client.query(
           "INSERT INTO schema_migrations (filename) VALUES ($1)",
-          [file]
+          [file],
         );
         await client.query("COMMIT");
       } catch (err) {
