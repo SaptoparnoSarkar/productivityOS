@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
 import XpBody from "./XpBody";
 import { Showcase } from "@/types/showcase";
 import { listShowcase } from "@/lib/api/showcase";
@@ -21,7 +21,31 @@ export default function ShowcaseHero() {
   const [error, setError] = useState<string>("");
 
   //Draggable Scroll Behaviour for Trophy Case
-  const drag = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
+  const drag = useRef({ active: false, startX: 0, startScrollLeft: 0 });
+
+  function startDrag(e: PointerEvent<HTMLOListElement>) {
+    // mouse only (touch scrolls by default)
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag.current = {
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: e.currentTarget.scrollLeft,
+    }
+    // keep receiving events even if the mouse leaves the list
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  //opposite drag
+  function onDrag(e: PointerEvent<HTMLOListElement>) {
+    if (!drag.current.active) return;
+    const distance = e.clientX - drag.current.startX;
+    e.currentTarget.scrollLeft = drag.current.startScrollLeft - distance;
+  }
+
+  // Release
+  function endDrag() {
+    drag.current.active = false;
+  }
 
   useEffect(() => {
     async function fetch() {
@@ -191,7 +215,11 @@ export default function ShowcaseHero() {
             </div>
           ) : (
             <div className="relative mt-7 w-full">
-              <ol className="flex gap-5 pb-28 overflow-x-auto select-none cursor-grab"
+              <ol className="flex gap-5 pb-28 overflow-x-auto select-none cursor-grab active:cursor-grabbing no-scrollbar"
+                onPointerDown={startDrag}
+                onPointerMove={onDrag}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
               >
                 {showcase.map((item, index) => (
                   <li key={item.id} className="relative w-75 shrink-0 snap-start">
