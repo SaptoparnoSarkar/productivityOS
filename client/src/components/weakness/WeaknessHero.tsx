@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Weakness } from "@/types/weakness";
 import { listWeaknesses } from "@/lib/api/weakness";
-import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, CircleAlert, Layers3, Plus, Shield } from "lucide-react";
 import WeaknessCard from "@/components/weakness/WeaknessCard";
 import { Subject } from "@/types/subject";
@@ -36,7 +35,7 @@ export default function WeaknessHero() {
         } finally {
             setLoading(false);
         }
-    }, [status])
+    }, [])
 
     useEffect(() => {
         load();
