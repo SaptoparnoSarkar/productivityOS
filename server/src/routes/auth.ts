@@ -98,6 +98,11 @@ export async function authRoutes(fastify: FastifyInstance) {
     "/auth/signin",
     { config: { rateLimit: { max: 5, timeWindow: "5 mins" } } },
     async (request, reply) => {
+      // temp log
+      request.log.info(
+        { ip: request.ip, xff: request.headers["x-forwarded-for"] },
+        "ip check",
+      );
       const result = signinSchema.safeParse(request.body);
       if (!result.success) {
         return reply

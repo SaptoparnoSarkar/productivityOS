@@ -24,6 +24,10 @@ import { subjectRoutes } from "./routes/subject.js";
 import { historyRoutes } from "./routes/history.js";
 import fastifyRateLimit from "@fastify/rate-limit";
 import { healthRoute } from "./routes/health.js";
+import {
+  startStreakWorker,
+  stopStreakWorker,
+} from "./workers/streakContract.worker.js";
 
 //Fastify Instance
 const fastify = Fastify({ logger: true });
@@ -31,7 +35,7 @@ const fastify = Fastify({ logger: true });
 const port = Number(process.env.PORT) || 4000;
 const host = "0.0.0.0";
 
-const start = async () => {
+async function start() {
   try {
     //Verify DB first
     await pool.query("SELECT 1");
@@ -112,11 +116,14 @@ const start = async () => {
 
     //Start listening
     await fastify.listen({ port, host });
+    if (process.env.RUN_WORKER === "true") {
+      await startStreakWorker();
+    }
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-};
+}
 
 let shuttingDown = false;
 async function shutdown(signal: string) {
@@ -126,6 +133,7 @@ async function shutdown(signal: string) {
 
   try {
     await fastify.close();
+    await stopStreakWorker();
     await pool.end();
     await redis.quit();
     process.exit(0);
