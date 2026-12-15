@@ -9,8 +9,8 @@ import {
   LayoutDashboard,
   PanelRightClose,
   PanelRightOpen,
+  ShieldIcon,
   Timer,
-  TriangleAlert,
   Trophy,
   Zap,
 } from "lucide-react";
@@ -23,7 +23,7 @@ const NavItems = [
   { label: "History", href: "/dashboard/history", icon: CalendarDays },
   { label: "XP", href: "/dashboard/xp", icon: Zap },
   { label: "Pomodoro", href: "/dashboard/pomodoro", icon: Timer },
-  { label: "Weakness", href: "/dashboard/weakness", icon: TriangleAlert },
+  { label: "Weakness", href: "/dashboard/weakness", icon: ShieldIcon },
   { label: "Hall of Fame", href: "/dashboard/showcase", icon: Trophy },
 ];
 

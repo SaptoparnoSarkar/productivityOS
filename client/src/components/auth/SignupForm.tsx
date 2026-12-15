@@ -8,7 +8,7 @@ import { CustomInputs } from '../ui/CustomInputs'
 import { signup } from '@/lib/api/auth'
 import { useState } from 'react'
 import Spinner from '../ui/spinner'
-import { ArrowRight, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ShieldCheck, TriangleAlert } from 'lucide-react'
 import Link from 'next/link'
 
 export function SignupForm() {
@@ -57,6 +57,13 @@ export function SignupForm() {
                 </p>
             </div>
 
+            <div className='mb-6 border border-amber-400/20 bg-amber-400/8 text-amber-200 rounded-lg px-3 py-2.5 flex flex-col gap-2'>
+                <div className='flex gap-2 items-start'>
+                    <TriangleAlert className='size-6 shrink-0 mt-0.5 ' />Sign-up is closed in this demo because the verification email can't reach new users yet.
+                </div>
+                <Link href={'/signin'} className='font-semibold hover:underline underline-offset-4 text-center mx-auto'>Sign in with demo account.</Link>
+            </div>
+
             <form onSubmit={form.handleSubmit(onSubmit)} className='auth-form'>
                 <FieldGroup>
                     <div className="flex flex-col gap-5 text-white [&_input]:h-12 [&_input]:rounded-xl [&_input]:border-white/10 [&_input]:bg-white/[0.045] [&_input]:px-4 [&_input]:text-sm [&_input]:text-white [&_input]:shadow-none [&_input]:outline-none [&_input]:transition [&_input]:placeholder:text-white/20 [&_input:focus]:border-violet-400/70 [&_input:focus]:ring-4 [&_input:focus]:ring-violet-500/10 [&_label]:text-xs [&_label]:font-medium [&_label]:text-white/65">
@@ -91,7 +98,7 @@ export function SignupForm() {
                     {formError && (
                         <p
                             role="alert"
-                            className="mt-4 rounded-lg border border-red-400/20 bg-red-400/[0.08] px-3 py-2.5 text-center text-xs text-red-200"
+                            className="mt-4 rounded-lg border border-red-400/20 bg-red-400/8 px-3 py-2.5 text-center text-xs text-red-200"
                         >
                             {formError}
                         </p>

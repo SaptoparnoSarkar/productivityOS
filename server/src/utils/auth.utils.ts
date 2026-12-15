@@ -21,8 +21,8 @@ export function hashToken(token: string): string {
 const isProd = process.env.NODE_ENV === "production";
 const base = {
   httpOnly: true,
-  secure: true, //isProd
-  sameSite: "none" as const, //(isProd ? "none" : "lax") as "none" | "lax"
+  secure: isProd,
+  sameSite: "lax" as const,
 };
 
 //Cookie Settings

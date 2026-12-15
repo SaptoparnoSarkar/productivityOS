@@ -6,6 +6,7 @@ import fastifyCookie from "@fastify/cookie";
 import authMiddleware from "./middleware/auth.middleware.js";
 import { AppError } from "./utils/errors.js";
 import fastifyCors from "@fastify/cors";
+import type { FastifyError } from "fastify";
 
 // Routes
 import { authRoutes } from "./routes/auth.js";
@@ -21,6 +22,12 @@ import { checklistItemRoutes } from "./routes/checklistItem.js";
 import { counterRoutes } from "./routes/counter.js";
 import { subjectRoutes } from "./routes/subject.js";
 import { historyRoutes } from "./routes/history.js";
+import fastifyRateLimit from "@fastify/rate-limit";
+import { healthRoute } from "./routes/health.js";
+import {
+  startStreakWorker,
+  stopStreakWorker,
+} from "./workers/streakContract.worker.js";
 
 //Fastify Instance
 const fastify = Fastify({ logger: true });
@@ -28,7 +35,7 @@ const fastify = Fastify({ logger: true });
 const port = Number(process.env.PORT) || 4000;
 const host = "0.0.0.0";
 
-const start = async () => {
+async function start() {
   try {
     //Verify DB first
     await pool.query("SELECT 1");
@@ -55,9 +62,14 @@ const start = async () => {
     fastify.log.info("fastify cookie plugin check");
 
     //Global Error Handler Class
-    fastify.setErrorHandler((err, req, reply) => {
+    fastify.setErrorHandler<FastifyError>((err, req, reply) => {
       if (err instanceof AppError) {
         return reply.status(err.statusCode).send({ message: err.message });
+      }
+      if (err.statusCode === 429) {
+        return reply
+          .status(429)
+          .send({ message: "You hit the rate limit. Slow Down." });
       }
       req.log.error(err);
       return reply.status(500).send({ message: "Internal Server Error" });
@@ -66,6 +78,11 @@ const start = async () => {
     //Register Middleware
     await fastify.register(authMiddleware);
     fastify.log.info("auth middleware check");
+
+    //Register Limiter
+    await fastify.register(fastifyRateLimit, {
+      global: false,
+    });
 
     //Register routes
     await fastify.register(authRoutes);
@@ -94,13 +111,39 @@ const start = async () => {
     fastify.log.info("showcase routes check");
     await fastify.register(historyRoutes);
     fastify.log.info("history routes check");
+    await fastify.register(healthRoute);
+    fastify.log.info("Health route check");
 
     //Start listening
     await fastify.listen({ port, host });
+    if (process.env.RUN_WORKER === "true") {
+      await startStreakWorker();
+    }
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-};
+}
+
+let shuttingDown = false;
+async function shutdown(signal: string) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`Shutting down: ${signal}`);
+
+  try {
+    await fastify.close();
+    await stopStreakWorker();
+    await pool.end();
+    await redis.quit();
+    process.exit(0);
+  } catch (error) {
+    console.error("Shutdown Failed", error);
+    process.exit(1);
+  }
+}
+
+process.on("SIGTERM", () => void shutdown("SIGTERM"));
+process.on("SIGINT", () => void shutdown("SIGINT"));
 
 start();

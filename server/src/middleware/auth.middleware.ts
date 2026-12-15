@@ -10,7 +10,8 @@ const PUBLIC_ROUTES = [
   "POST:/auth/verify-email",
   "POST:/auth/resend-code",
   "POST:/auth/refresh-token",
-  "POST:/auth/signout"
+  "POST:/auth/signout",
+  "GET:/health",
 ];
 
 async function authMiddleware(fastify: FastifyInstance) {
