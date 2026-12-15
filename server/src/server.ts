@@ -23,6 +23,7 @@ import { counterRoutes } from "./routes/counter.js";
 import { subjectRoutes } from "./routes/subject.js";
 import { historyRoutes } from "./routes/history.js";
 import fastifyRateLimit from "@fastify/rate-limit";
+import { healthRoute } from "./routes/health.js";
 
 //Fastify Instance
 const fastify = Fastify({ logger: true });
@@ -106,6 +107,8 @@ const start = async () => {
     fastify.log.info("showcase routes check");
     await fastify.register(historyRoutes);
     fastify.log.info("history routes check");
+    await fastify.register(healthRoute);
+    fastify.log.info("Health route check");
 
     //Start listening
     await fastify.listen({ port, host });
