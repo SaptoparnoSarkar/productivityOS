@@ -118,4 +118,24 @@ const start = async () => {
   }
 };
 
+let shuttingDown = false;
+async function shutdown(signal: string) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`Shutting down: ${signal}`);
+
+  try {
+    await fastify.close();
+    await pool.end();
+    await redis.quit();
+    process.exit(0);
+  } catch (error) {
+    console.error("Shutdown Failed", error);
+    process.exit(1);
+  }
+}
+
+process.on("SIGTERM", () => void shutdown("SIGTERM"));
+process.on("SIGINT", () => void shutdown("SIGINT"));
+
 start();
