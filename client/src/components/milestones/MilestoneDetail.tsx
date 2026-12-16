@@ -85,9 +85,9 @@ export default function MilestoneDetail() {
       </Link>
 
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] p-7 shadow-2xl shadow-black/20 sm:p-9">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[var(--th-card,#111118)] p-7 shadow-2xl shadow-black/20 sm:p-9">
         <div aria-hidden="true" className="absolute -right-24 -top-40 size-[380px] rounded-full bg-amber-500/10 blur-3xl" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_36%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_srgb,var(--color-white)_4.5%,transparent),transparent_36%)]" />
 
         <div className="relative flex items-start justify-between gap-6">
           <div className="min-w-0">
@@ -141,7 +141,7 @@ export default function MilestoneDetail() {
 
 
       {/* Tracker */}
-      <section className="rounded-[26px] border border-white/8 bg-[#111118] p-6 sm:p-8">
+      <section className="rounded-[26px] border border-white/8 bg-[var(--th-card,#111118)] p-6 sm:p-8">
         {milestone.type === "checklist" ? (
           <ChecklistItemsList milestoneId={milestoneId} />
         ) : (

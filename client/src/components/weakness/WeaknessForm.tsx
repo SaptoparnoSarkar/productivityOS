@@ -105,7 +105,7 @@ export default function WeaknessForm(props: Props) {
   if (error) return <div className="text-red-500">{error}</div>;
 
   return (
-    <div className="relative isolate grid w-full max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-[#0d0d14] shadow-[0_32px_100px_rgba(0,0,0,0.45)] lg:grid-cols-[0.85fr_1.15fr]">
+    <div className="relative isolate grid w-full max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-[var(--th-panel,#0d0d14)] shadow-[0_32px_100px_rgba(0,0,0,0.45)] lg:grid-cols-[0.85fr_1.15fr]">
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 -top-28 -z-10 size-80 rounded-full bg-rose-500/20 blur-3xl"
@@ -114,7 +114,7 @@ export default function WeaknessForm(props: Props) {
       />
 
       <aside className="relative flex min-h-[640px] flex-col justify-between overflow-hidden border-b border-white/10 bg-white/2.5 p-8 sm:p-10 lg:border-b-0 lg:border-r">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(color-mix(in_srgb,var(--color-white)_2.5%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--color-white)_2.5%,transparent)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
         <div>
           <div className="mb-8 grid size-12 place-items-center rounded-2xl border border-rose-400/20 bg-rose-400/10 text-rose-300">
@@ -148,7 +148,7 @@ export default function WeaknessForm(props: Props) {
         </div>
       </aside>
 
-      <div className="bg-[#12121a]/90 p-6 sm:p-10 lg:p-12">
+      <div className="bg-[var(--th-panel,#12121a)]/90 p-6 sm:p-10 lg:p-12">
         <div className="mb-9">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/4 px-3 py-1.5 text-xs font-medium text-slate-300">
             <Dumbbell className="size-3.5 text-rose-300" />
@@ -260,7 +260,7 @@ export default function WeaknessForm(props: Props) {
                           </SelectTrigger>
                           <SelectContent
                             position="popper"
-                            className="border-white/10 bg-[#1a1a24] text-white cursor-pointer"
+                            className="border-white/10 bg-[var(--th-raised,#1a1a24)] text-white cursor-pointer"
                           >
                             {pendingSubjects.map((subject) => (
                               <SelectItem

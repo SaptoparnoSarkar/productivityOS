@@ -39,7 +39,7 @@ export function NavIcon({
       </TooltipTrigger>
       <TooltipContent
         side="right"
-        className="border border-purple-400 bg-[#17151f] text-white shadow-[0_0_24px_rgba(168,85,247,0.35)]"
+        className="border border-purple-400 bg-[var(--th-raised,#17151f)] text-white shadow-[0_0_24px_rgba(168,85,247,0.35)]"
       >
         {label}
         {locked ? " 🔒" : ""}

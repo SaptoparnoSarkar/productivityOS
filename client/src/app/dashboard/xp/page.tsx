@@ -167,10 +167,10 @@ export default function XpLogPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-8">
-      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] p-7 shadow-2xl shadow-black/20 sm:p-9">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[var(--th-card,#111118)] p-7 shadow-2xl shadow-black/20 sm:p-9">
         <div aria-hidden="true" className="absolute -right-24 -top-36 size-96 rounded-full bg-emerald-500/12 blur-3xl" />
         <div aria-hidden="true" className="absolute -left-24 bottom-0 size-72 rounded-full bg-violet-500/10 blur-3xl" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_38%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_srgb,var(--color-white)_4.5%,transparent),transparent_38%)]" />
 
         <div className="relative">
           <div className="mb-5 grid size-12 place-items-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
@@ -222,7 +222,7 @@ export default function XpLogPage() {
           />
         </div>
       ) : (
-        <section className="mt-8 overflow-hidden rounded-[26px] border border-white/8 bg-[#111118]">
+        <section className="mt-8 overflow-hidden rounded-[26px] border border-white/8 bg-[var(--th-card,#111118)]">
           <div className="flex flex-col gap-3 border-b border-white/[0.07] px-6 py-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -241,7 +241,7 @@ export default function XpLogPage() {
             <span>Date</span>
           </div>
 
-          <div className="divide-y divide-white/6]">
+          <div className="divide-y divide-white/6">
             {events.map((event, index) => {
               const config = EVENT_CONFIG[event.type] ?? EVENT_CONFIG.per_tick;
               const Icon = config.icon;

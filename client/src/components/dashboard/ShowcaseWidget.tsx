@@ -31,7 +31,7 @@ export default function ShowcaseWidget() {
   if (showcase?.length === 0 || showcase === null)
     return (
       <div className="flex flex-col items-center justify-center h-35">
-        <Trophy className="text-[#642ee2]" size={30} />
+        <Trophy className="text-[var(--th-accent,#642ee2)]" size={30} />
         <p className="mt-4 cursor-default text-white font-bold">No showcases yet</p>
       </div>
     );

@@ -31,7 +31,7 @@ export default function TimerRingHalf({ remaining, total, label, verdict }: Time
                 <path
                     d="M 40 145 A 110 110 0 0 1 260 145"
                     fill="none"
-                    stroke="rgba(255,255,255,0.08)"
+                    stroke="color-mix(in srgb, var(--color-white) 8%, transparent)"
                     strokeWidth="10"
                     strokeLinecap="round"
                 />

@@ -30,7 +30,7 @@ export default function WeaknessWidget() {
   if (!weakness || weakness?.length === 0) return (
 
     <div className="flex flex-col items-center justify-center h-35">
-      <UnlinkIcon className="text-[#642ee2]" size={30} />
+      <UnlinkIcon className="text-[var(--th-accent,#642ee2)]" size={30} />
       <p className="text-white font-bold mt-4 cursor-default">No active weakness</p>
     </div>
   )

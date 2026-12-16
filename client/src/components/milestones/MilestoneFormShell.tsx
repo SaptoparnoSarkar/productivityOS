@@ -29,7 +29,7 @@ export function MilestoneFormShell({
     const isEdit = mode === 'edit';
 
     return (
-        <div className="relative isolate grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-[#0d0d14] shadow-[0_32px_100px_rgba(0,0,0,0.45)] lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="relative isolate grid w-full max-w-6xl overflow-hidden rounded-4xl border border-white/10 bg-[var(--th-panel,#0d0d14)] shadow-[0_32px_100px_rgba(0,0,0,0.45)] lg:grid-cols-[0.85fr_1.15fr]">
             <motion.div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-24 -top-28 -z-10 size-80 rounded-full bg-amber-500/15 blur-3xl"
@@ -38,7 +38,7 @@ export function MilestoneFormShell({
             />
 
             <aside className="relative flex min-h-170 flex-col justify-between overflow-hidden border-b border-white/10 bg-white/2.5 p-8 sm:p-10 lg:border-b-0 lg:border-r">
-                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(color-mix(in_srgb,var(--color-white)_2.5%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--color-white)_2.5%,transparent)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
                 <div>
                     <div className="mb-8 grid size-12 place-items-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-300">
@@ -101,7 +101,7 @@ export function MilestoneFormShell({
                 )}
             </aside>
 
-            <div className="bg-[#12121a]/90 p-6 sm:p-10 lg:p-12">
+            <div className="bg-[var(--th-panel,#12121a)]/90 p-6 sm:p-10 lg:p-12">
                 {onBack && (
                     <button
                         type="button"

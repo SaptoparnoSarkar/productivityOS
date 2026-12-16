@@ -81,9 +81,9 @@ export function SubjectList() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-8">
-      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] p-7 shadow-2xl shadow-black/20 sm:p-9">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[var(--th-card,#111118)] p-7 shadow-2xl shadow-black/20 sm:p-9">
         <div aria-hidden="true" className="absolute -right-24 -top-36 size-96 rounded-full bg-violet-500/15 blur-3xl" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_38%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_srgb,var(--color-white)_4.5%,transparent),transparent_38%)]" />
 
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>

@@ -49,15 +49,15 @@ export function MilestoneList({ subjectId, canCreate }: Prop) {
         <div className="relative overflow-hidden rounded-2xl border border-dashed border-white/10 bg-white/2 px-6 py-12 text-center">
           <div aria-hidden="true" className="absolute left-1/2 top-0 h-32 w-64 -translate-x-1/2 rounded-full bg-violet-500/10 blur-3xl" />
           <div className="relative mx-auto mb-6 flex w-fit items-center">
-            <span className="grid size-10 place-items-center rounded-full border border-violet-400/20 bg-[#171721] text-violet-300">
+            <span className="grid size-10 place-items-center rounded-full border border-violet-400/20 bg-[var(--th-raised,#171721)] text-violet-300">
               <Flag className="size-4" />
             </span>
             <span className="h-px w-12 border-t border-dashed border-white/15" />
-            <span className="grid size-8 place-items-center rounded-full border border-white/10 bg-[#171721] text-slate-600">
+            <span className="grid size-8 place-items-center rounded-full border border-white/10 bg-[var(--th-raised,#171721)] text-slate-600">
               <Circle className="size-3" />
             </span>
             <span className="h-px w-12 border-t border-dashed border-white/15" />
-            <span className="grid size-8 place-items-center rounded-full border border-white/10 bg-[#171721] text-slate-600">
+            <span className="grid size-8 place-items-center rounded-full border border-white/10 bg-[var(--th-raised,#171721)] text-slate-600">
               <CheckCircle2 className="size-3" />
             </span>
           </div>
@@ -102,7 +102,7 @@ export function MilestoneList({ subjectId, canCreate }: Prop) {
                         ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
                         : m.is_active
                           ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
-                          : "border-white/10 bg-[#171721] text-slate-500",
+                          : "border-white/10 bg-[var(--th-raised,#171721)] text-slate-500",
                     )}
                   >
                     {done ? <CheckCircle2 className="size-4" /> : index + 1}

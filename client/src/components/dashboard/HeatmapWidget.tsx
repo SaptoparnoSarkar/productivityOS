@@ -64,7 +64,7 @@ export default function HeatmapWidget() {
     if (!data || data.days.length === 0)
         return (
             <div className="flex h-40 flex-col items-center justify-center gap-5">
-                <CalendarRange className="text-[#642ee2]" size={30} />
+                <CalendarRange className="text-[var(--th-accent,#642ee2)]" size={30} />
                 <p className="cursor-default font-bold text-white">No history yet</p>
             </div>
         );
@@ -97,7 +97,7 @@ export default function HeatmapWidget() {
                             key={day.date}
                             title={day.date}
                             variants={cellVariants}
-                            className={`size-[18px] rounded ${LEVEL_BG[day.level]} ${isToday ? "outline-2 outline-offset-1 outline-[#642ee2]" : ""}`}
+                            className={`size-[18px] rounded ${LEVEL_BG[day.level]} ${isToday ? "outline-2 outline-offset-1 outline-[var(--th-accent,#642ee2)]" : ""}`}
                         />
                     );
                 })}

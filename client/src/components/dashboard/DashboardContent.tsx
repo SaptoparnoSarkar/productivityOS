@@ -51,7 +51,7 @@ export default function DashboardShell() {
 
     <main className="mx-auto w-full lg:max-w-575 px-5 pb-12 pt-8 sm:px-8 lg:px-10">
       {/* Daily Command Center */}
-      <section className="relative overflow-hidden rounded-3xl border border-violet-300/10 bg-[linear-gradient(120deg,rgba(124,58,237,0.15),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl border border-violet-300/10 bg-[linear-gradient(120deg,rgba(124,58,237,0.15),color-mix(in_srgb,var(--color-white)_2.5%,transparent)_48%,color-mix(in_srgb,var(--color-white)_1.5%,transparent))] p-6 sm:p-8">
         <div className="absolute -right-16 -top-24 size-72 rounded-full bg-violet-500/10 blur-[80px]" />
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -74,7 +74,7 @@ export default function DashboardShell() {
           >
             <Link
               href="/dashboard/pomodoro"
-              className="group inline-flex w-fit items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#0a0810] transition hover:-translate-y-0.5 hover:bg-violet-100"
+              className="group inline-flex w-fit items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[var(--th-inverse,#0a0810)] transition hover:-translate-y-0.5 hover:bg-violet-100"
             >
               <span className="grid size-7 place-items-center rounded-lg bg-violet-500/10 text-violet-600">
                 <Clock className="size-3.5" />

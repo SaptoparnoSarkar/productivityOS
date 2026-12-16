@@ -125,7 +125,7 @@ export default function ShowcaseHero() {
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <section className="relative overflow-hidden rounded-[30px] border border-white/8 bg-[#101019]/90 px-6 py-7 shadow-2xl shadow-black/20 sm:px-8 lg:px-10 lg:py-9">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/8 bg-[var(--th-card,#101019)]/90 px-6 py-7 shadow-2xl shadow-black/20 sm:px-8 lg:px-10 lg:py-9">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_0%,rgba(168,85,247,0.2),transparent_38%)]" />
         <div className="relative flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <div className="max-w-2xl">
