@@ -1,7 +1,8 @@
 import { recentWeaknesses } from "@/lib/api/weakness";
 import { Weakness } from "@/types/weakness";
-import { UnlinkIcon } from "lucide-react";
-import Link from "next/link";
+import { CircleAlert, UnlinkIcon } from "lucide-react";
+import { format } from "date-fns";
+import { WidgetList, WidgetRow } from "./WidgetList";
 import { useEffect, useState } from "react";
 
 export default function WeaknessWidget() {
@@ -36,16 +37,17 @@ export default function WeaknessWidget() {
   )
 
   return (
-    <ul>
-      {weakness?.map((w) => (
-        <li key={w.id} className="border-l-4 border-purple-500 pl-2.5 ml-2 hover:border-purple-700/90 cursor-pointer transition-all duration-300 text-white font-bold">
-          <Link href={`/dashboard/weakness/${w.id}`}>
-            <p className="">
-              {w.title}
-            </p>
-          </Link>
-        </li>
+    <WidgetList>
+      {weakness.map((w) => (
+        <WidgetRow
+          key={w.id}
+          href={`/dashboard/weakness/${w.id}`}
+          icon={CircleAlert}
+          tone="rose"
+          title={w.title}
+          meta={format(new Date(w.created_at), "d MMM")}
+        />
       ))}
-    </ul>
-  )
+    </WidgetList>
+  );
 }

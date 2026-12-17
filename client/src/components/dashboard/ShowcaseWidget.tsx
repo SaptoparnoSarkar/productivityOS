@@ -2,7 +2,7 @@
 import { listShowcase } from "@/lib/api/showcase";
 import { Showcase } from "@/types/showcase";
 import { Trophy } from "lucide-react";
-import Link from "next/link";
+import { WidgetList, WidgetRow } from "./WidgetList";
 import { useEffect, useState } from "react";
 
 export default function ShowcaseWidget() {
@@ -37,16 +37,17 @@ export default function ShowcaseWidget() {
     );
 
   return (
-    <ul className="flex flex-col gap-3 mt-2">
+    <WidgetList>
       {showcase.map((s) => (
-        <li key={s.id} className="border-l-4 border-orange-400 pl-2.5 ml-2 hover:border-orange-600/90 cursor-pointer transition-all duration-300 text-white font-bold">
-          <Link href={`/dashboard/showcase/${s.id}`}>
-            <p className="">
-              {s.subject_title}
-            </p>
-          </Link>
-        </li>
+        <WidgetRow
+          key={s.id}
+          href={s.subject_id === null ? "/dashboard/showcase" : `/dashboard/subjects/${s.subject_id}`}
+          icon={Trophy}
+          tone="amber"
+          title={s.subject_title}
+          meta={`${s.total_xp.toLocaleString()} XP`}
+        />
       ))}
-    </ul>
+    </WidgetList>
   );
 }

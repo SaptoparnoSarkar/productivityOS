@@ -70,9 +70,11 @@ export default function HeatmapWidget() {
         );
 
     return (
+        // Scale by the card width, not the screen width, so the stats never get clipped.
+        <div className="@container flex w-full flex-1 items-center justify-center">
         <Link
             href={`/dashboard/history?month=${currentMonth}`}
-            className="group/heat flex h-full items-center m-auto gap-7 scale-130 xl:scale-150"
+            className="group/heat flex flex-col items-center gap-5 @[23rem]:flex-row @[23rem]:gap-7 @[30rem]:scale-125 @[36rem]:scale-150"
         >
             <motion.div
                 className="grid shrink-0 grid-cols-[repeat(7,18px)] gap-1"
@@ -104,7 +106,7 @@ export default function HeatmapWidget() {
             </motion.div>
 
             {/* Right: stats the API already sends us */}
-            <div className="flex flex-1 flex-col gap-3 border-l border-white/6 pl-6">
+            <div className="flex flex-col items-center gap-3 @[23rem]:items-start @[23rem]:border-l @[23rem]:border-white/6 @[23rem]:pl-6">
                 <p className="text-xs text-white/40">This month</p>
                 <div className="flex gap-6">
                     <div>
@@ -122,5 +124,6 @@ export default function HeatmapWidget() {
                 </span>
             </div>
         </Link>
+        </div>
     );
 }
