@@ -4,6 +4,7 @@ import { signout } from "@/lib/api/auth";
 import { LogOut, Orbit } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 
 export function Topbar() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export function Topbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-17 items-center justify-between border-b border-white/6 bg-[#0a0910]/80 px-5 backdrop-blur-xl sm:px-8">
+    <header className="sticky top-0 z-30 flex h-17 items-center justify-between border-b border-white/6 bg-[var(--th-bar,#0a0910)]/80 px-5 backdrop-blur-xl sm:px-8">
       <div className="flex items-center gap-3">
         <div className="grid size-8 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.035] text-violet-300">
           <Orbit className="size-4" />
@@ -39,6 +40,7 @@ export function Topbar() {
           <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.55)]" />
           Synced
         </div>
+        <ThemeSwitcher />
         <button
           type="button"
           className="inline-flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.035] px-3 py-2 text-xs font-medium text-white/55 transition hover:border-white/[0.14] hover:bg-white/[0.07] hover:text-white cursor-pointer"

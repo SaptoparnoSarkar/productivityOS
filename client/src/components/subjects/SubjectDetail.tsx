@@ -140,9 +140,9 @@ export default function SubjectDetailPage() {
         Back to subjects
       </Link>
 
-      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] shadow-2xl shadow-black/20">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[var(--th-card,#111118)] shadow-2xl shadow-black/20">
         <div aria-hidden="true" className="absolute -right-20 -top-40 size-105 rounded-full bg-violet-600/15 blur-3xl" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_36%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_srgb,var(--color-white)_4.5%,transparent),transparent_36%)]" />
 
         <div className="absolute right-5 top-5 z-10 flex gap-2">
           <Link
@@ -215,9 +215,9 @@ export default function SubjectDetailPage() {
             <div className="my-6 flex justify-center">
               <div
                 className="grid size-32 place-items-center rounded-full"
-                style={{ background: `conic-gradient(${isComplete ? "#34d399" : "#8b5cf6"} ${progress * 3.6}deg, rgba(255,255,255,0.08) 0deg)` }}
+                style={{ background: `conic-gradient(${isComplete ? "#34d399" : "#8b5cf6"} ${progress * 3.6}deg, color-mix(in srgb, var(--color-white) 8%, transparent) 0deg)` }}
               >
-                <div className="grid size-26 place-items-center rounded-full bg-[#14141d] text-center">
+                <div className="grid size-26 place-items-center rounded-full bg-[var(--th-card,#14141d)] text-center">
                   <div>
                     <strong className="block text-2xl font-semibold text-white">{subject.stats.done}/{subject.stats.total}</strong>
                     <span className="text-xs text-slate-500">milestones</span>
@@ -262,7 +262,7 @@ export default function SubjectDetailPage() {
       </section>
 
       {/* Milestones */}
-      <section className="overflow-hidden rounded-[26px] border border-white/8 bg-[#111118]">
+      <section className="overflow-hidden rounded-[26px] border border-white/8 bg-[var(--th-card,#111118)]">
         <div className="flex flex-col gap-5 border-b border-white/[0.07] px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <span className="grid size-11 place-items-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">

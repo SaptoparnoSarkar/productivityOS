@@ -37,7 +37,7 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
 
 
     return (
-        <section className="rounded-[26px] border border-white/[0.08] bg-[#111118] p-5 sm:p-6">
+        <section className="rounded-[26px] border border-white/[0.08] bg-[var(--th-card,#111118)] p-5 sm:p-6">
             <div className="mb-6">
                 <h2 className="text-lg font-semibold text-white">Consistency calendar</h2>
                 <p className="mt-1 text-sm text-slate-500">Select any past day to inspect its work and focus time.</p>
@@ -72,7 +72,7 @@ export default function CalendarGrid({ month, days, selectedDate, onSelect, toda
                             className={cn(
                                 "relative flex h-14 cursor-pointer flex-col items-center justify-center rounded-lg border transition hover:-translate-y-0.5 hover:border-white/25 disabled:cursor-default disabled:opacity-25 disabled:hover:translate-y-0 sm:h-20 sm:rounded-xl",
                                 LEVEL_STYLES[day.level],
-                                isSelected && "ring-2 ring-blue-300 ring-offset-2 ring-offset-[#111118]",
+                                isSelected && "ring-2 ring-blue-300 ring-offset-2 ring-offset-[var(--th-card,#111118)]",
                             )}>
                             <span className="font-semibold tabular-nums">{Number(day.date.slice(8))}</span>
                             {day.promised > 0 && (

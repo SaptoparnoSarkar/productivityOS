@@ -48,11 +48,11 @@ type Props = {
 export default function EmptyState({ icon: Icon, eyebrow, title, description, actionLabel, actionHref, footnote, shade = "violet", compact = false }: Props) {
     const colors = SHADES[shade];
     return (
-        <section className={`relative isolate flex w-full max-w-4xl overflow-hidden rounded-[28px] border border-white/10 mx-auto bg-[#101018] px-6 text-center shadow-2xl shadow-black/20 
+        <section className={`relative isolate flex w-full max-w-4xl overflow-hidden rounded-[28px] border border-white/10 mx-auto bg-[var(--th-card,#101018)] px-6 text-center shadow-2xl shadow-black/20 
             ${compact ? "min-h-90 py-12" : "min-h-120 py-16"}
         `}>
             <div className={`absolute left-1/2 top-0 -z-10 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${colors.glow}`} />
-            <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.07),transparent_38%)]" />
+            <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--color-white)_7%,transparent),transparent_38%)]" />
 
             <div className="flex max-w-xl flex-col items-center m-auto">
                 <div className={`mb-7 grid size-20 place-items-center rounded-3xl border shadow-lg ${colors.icon}`}>

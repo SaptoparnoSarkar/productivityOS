@@ -349,7 +349,7 @@ export default function NewPomodoroHero() {
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <header className="relative overflow-hidden rounded-[30px] border border-white/8 bg-[#101019]/90 px-6 py-7 shadow-2xl shadow-black/20 sm:px-8 lg:px-10 lg:py-9">
+      <header className="relative overflow-hidden rounded-[30px] border border-white/8 bg-[var(--th-card,#101019)]/90 px-6 py-7 shadow-2xl shadow-black/20 sm:px-8 lg:px-10 lg:py-9">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_0%,rgba(139,92,246,0.18),transparent_38%)]" />
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">

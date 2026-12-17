@@ -120,9 +120,9 @@ export default function WeaknessDetailPage() {
         Back to weakness items
       </Link>
 
-      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111118] p-7 shadow-2xl shadow-black/20 sm:p-9">
+      <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[var(--th-card,#111118)] p-7 shadow-2xl shadow-black/20 sm:p-9">
         <div aria-hidden="true" className="absolute -right-24 -top-36 size-96 rounded-full bg-rose-500/12 blur-3xl" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,255,255,0.045),transparent_38%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_srgb,var(--color-white)_4.5%,transparent),transparent_38%)]" />
 
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 max-w-3xl">
@@ -184,7 +184,7 @@ export default function WeaknessDetailPage() {
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6">
-        <section className="rounded-[26px] border border-white/8 bg-[#111118] p-6 sm:p-8">
+        <section className="rounded-[26px] border border-white/8 bg-[var(--th-card,#111118)] p-6 sm:p-8">
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -215,7 +215,7 @@ export default function WeaknessDetailPage() {
               className="relative mt-8 space-y-5 before:absolute before:bottom-6 before:left-[7px] before:top-6 before:2-px before:bg-white/8 ">
               {weaknessNotes.map((entry) => (
                 <div key={entry.id} className="relative pl-8">
-                  <span aria-hidden="true" className="absolute left-0 top-6 size-3.5 rounded-full border-2 border-[#111118] bg-rose-400 ring-4 ring-rose-400/10" />
+                  <span aria-hidden="true" className="absolute left-0 top-6 size-3.5 rounded-full border-2 border-[var(--th-card,#111118)] bg-rose-400 ring-4 ring-rose-400/10" />
                   <WeaknessNoteCard createdAt={entry.created_at} content={entry.content} />
                 </div>
               ))}
@@ -231,7 +231,7 @@ export default function WeaknessDetailPage() {
               </span>
             </div>
           ) : (
-            <div className="border border-white/8 rounded-[26px] bg-[#111118] p-6">
+            <div className="border border-white/8 rounded-[26px] bg-[var(--th-card,#111118)] p-6">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-rose-400/10 text-rose-300">
                   <NotebookPen className="size-4" />

@@ -51,7 +51,7 @@ export default function DayPanel({ selectedDate }: Props) {
     const reduceMotion = useReducedMotion();
 
     return (
-        <main className="min-h-[560px] rounded-[26px] border border-white/8 bg-[#111118] p-6 text-white">
+        <main className="min-h-[560px] rounded-[26px] border border-white/8 bg-[var(--th-card,#111118)] p-6 text-white">
             <motion.div
                 key={data?.date ?? "empty"}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}

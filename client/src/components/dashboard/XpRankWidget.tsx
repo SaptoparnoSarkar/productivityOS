@@ -2,7 +2,7 @@
 
 import { getXpSummary } from "@/lib/api/xp";
 import { XpSummaryResponse } from "@/types/xp";
-import { ChevronRight, Dot } from "lucide-react";
+import { Award, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -37,36 +37,54 @@ export function XpRankWidget() {
   // Destructure the summary for UX purposes
   const { totalXp, rank, progress } = data.summary;
 
+  const isMax = progress.percent === 100;
+
   return (
-    <div className="w-full">
-      <div className="pt-6 flex flex-col gap-2">
-        <div className="flex items-center ">
-          <div className="font-semibold">{rank.name}</div>
-          <Dot />
-          <p className="text-green-500 text-2xl font-bold">{totalXp} XP</p>
-          <p className="ml-auto mt-2 font-bold text-cyan-500"> {progress.percent}%</p>
+    <div className="flex w-full flex-1 flex-col">
+      <div className="flex items-center gap-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-amber-400/10 text-amber-300">
+          <Award className="size-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-slate-500">Current rank</p>
+          <p className="truncate font-semibold text-white">{rank.name}</p>
         </div>
-
-        {/* Track and fill Progress Bar */}
-        <div className="w-full h-2 bg-gray-600 rounded-full">
-          <div
-            className={`h-2 rounded-full ${progress.percent === 100 ? "bg-amber-500" : "bg-cyan-500"}`}
-            style={{ width: `${progress.percent}%` }}
-          />
-        </div>
-
-        <div className="text-sm font-semibold text-stale-500">{progress.text}</div>
       </div>
 
-      <div className="flex justify-end">
-        <Link
-          href="/dashboard/xp"
-          className="text-blue-400 inline-flex items-center text-sm cursor-pointer transition-all duration-300 ease-in-out mt-10 hover:text-blue-300 hover:underline"
+      <div className="mt-6 flex items-baseline justify-between">
+        <p className="text-3xl font-semibold tabular-nums tracking-tight text-white">
+          {totalXp.toLocaleString()}
+          <span className="ml-1.5 text-sm font-medium text-slate-500">XP</span>
+        </p>
+        <span
+          className={`rounded-md px-2 py-1 text-xs font-semibold tabular-nums ${isMax ? "bg-amber-400/10 text-amber-300" : "bg-cyan-400/10 text-cyan-300"}`}
         >
-          {" "}
-          View Log<ChevronRight />
-        </Link>
+          {progress.percent}%
+        </span>
       </div>
+
+      <div
+        role="progressbar"
+        aria-label="Progress to next rank"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={progress.percent}
+        className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/8"
+      >
+        <div
+          className={`h-full rounded-full transition-[width] duration-700 ${isMax ? "bg-amber-500" : "bg-cyan-500"}`}
+          style={{ width: `${progress.percent}%` }}
+        />
+      </div>
+      <p className="mt-2 text-xs text-slate-400">{progress.text}</p>
+
+      <Link
+        href="/dashboard/xp"
+        className="group/log mt-auto inline-flex items-center gap-1 self-end pt-6 text-xs font-medium text-slate-500 transition hover:text-white"
+      >
+        View log
+        <ChevronRight className="size-4 transition-transform group-hover/log:translate-x-0.5" />
+      </Link>
     </div>
-  )
+  );
 }

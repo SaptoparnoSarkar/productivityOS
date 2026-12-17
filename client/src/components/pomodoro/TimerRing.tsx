@@ -30,7 +30,7 @@ export function TimerRing({
         cy={size / 2}
         r={r}
         strokeWidth={stroke}
-        stroke="#36454F"
+        stroke="var(--th-track, #36454F)"
         fill="none"
       />
       {/* Progress Circle */}
@@ -47,7 +47,7 @@ export function TimerRing({
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
         style={{ transition: "stroke-dashoffset 1s linear" }}
       />
-      <text x={size / 2} y={size / 2 - 50} fill="#cbd5e1" textAnchor="middle">
+      <text x={size / 2} y={size / 2 - 50} fill="var(--th-ring-label, #cbd5e1)" textAnchor="middle">
         {verdict}
       </text>
 
@@ -56,7 +56,7 @@ export function TimerRing({
         y={size / 2}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="white"
+        fill="var(--color-white)"
         fontSize={0.15 * size}
       >
         {label}

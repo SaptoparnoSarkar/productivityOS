@@ -60,7 +60,7 @@ export function PomodoroTimerCard({
 
 
   return (
-    <section className="relative flex min-h-[520px] flex-col overflow-hidden  border border-white/8 rounded-[30px] bg-[#101018]/95 p-5 shadow-2xl shadow-black/20 sm:p-8">
+    <section className="relative flex min-h-[520px] flex-col overflow-hidden  border border-white/8 rounded-[30px] bg-[var(--th-card,#101018)]/95 p-5 shadow-2xl shadow-black/20 sm:p-8">
       <div className="pointer-events-none absolute inset-x-16 top-0 h-40 rounded-full bg-emerald-400/6 blur-3xl" />
       <div className="relative flex items-center justify-between gap-4">
         <div>
@@ -130,7 +130,7 @@ export function PomodoroTimerCard({
 
               {session?.status === "active" && verdict === "running" && (
                 <button
-                  className="inline-flex min-w-36 cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-w-36 cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 themed:hover:text-white transition hover:-translate-y-0.5 hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
                   onClick={onPause}
                   disabled={isMutating || !canPause}
                 >
@@ -141,7 +141,7 @@ export function PomodoroTimerCard({
 
               {session?.status === "paused" && (
                 <button
-                  className="inline-flex min-w-36 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-w-36 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 themed:hover:text-white transition hover:-translate-y-0.5 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
                   onClick={onResume}
                   disabled={isMutating}
                 >
@@ -155,7 +155,7 @@ export function PomodoroTimerCard({
                   type="button"
                   onClick={onComplete}
                   disabled={isMutating || verdict !== "completable"}
-                  className="inline-flex min-w-36 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-w-36 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 themed:hover:text-white transition hover:-translate-y-0.5 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Flag className="size-4" />
                   {isMutating ? "Completing..." : "Complete"}

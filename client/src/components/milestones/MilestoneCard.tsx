@@ -41,7 +41,7 @@ export default function MilestoneCard({
         )}
       />
       {isToggling && (
-        <span className="absolute inset-0 z-20 grid place-items-center bg-[#101018]/70 backdrop-blur-sm">
+        <span className="absolute inset-0 z-20 grid place-items-center bg-[var(--th-card,#101018)]/70 backdrop-blur-sm">
           <Spinner />
         </span>
       )}
