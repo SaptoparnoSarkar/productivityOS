@@ -96,6 +96,7 @@ export async function dbIncrementCounter(
     WHERE mc.milestone_id = m.id
       AND mc.milestone_id = $2
       AND s.user_id = $3
+      AND (mc.current_value + $1 >= 0)
     RETURNING mc.*
     `,
     [delta, milestoneId, userId],

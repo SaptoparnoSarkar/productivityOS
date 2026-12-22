@@ -87,6 +87,8 @@ export async function incrementCounter(
 
   // 3. update value
   const updatedCounter = await dbIncrementCounter(milestoneId, userId, delta);
+  if (!updatedCounter)
+    throw new ValidationError("Counter cannot go below zero");
 
   // 4. Reward what really happend, not what was requested. (This is for when increment of zero)
   const realDelta = updatedCounter.current_value - currentCounter.current_value;
