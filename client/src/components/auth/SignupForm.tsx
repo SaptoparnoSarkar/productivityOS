@@ -11,6 +11,9 @@ import Spinner from '../ui/spinner'
 import { ArrowRight, ShieldCheck, TriangleAlert } from 'lucide-react'
 import Link from 'next/link'
 
+// Front-end only: set to false to re-open the form. The API still accepts sign-ups.
+const SIGNUP_DISABLED = true
+
 export function SignupForm() {
     const form = useForm<SignupFormData>({
         resolver: zodResolver(signupSchema),
@@ -25,6 +28,7 @@ export function SignupForm() {
     const [formError, setFormError] = useState<string>('')
 
     async function onSubmit(data: SignupFormData) {
+        if (SIGNUP_DISABLED) return
         setFormError('');
         const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         try {
@@ -65,34 +69,39 @@ export function SignupForm() {
             </div>
 
             <form onSubmit={form.handleSubmit(onSubmit)} className='auth-form'>
-                <FieldGroup>
-                    <div className="flex flex-col gap-5 text-white [&_input]:h-12 [&_input]:rounded-xl [&_input]:border-white/10 [&_input]:bg-white/[0.045] [&_input]:px-4 [&_input]:text-sm [&_input]:text-white [&_input]:shadow-none [&_input]:outline-none [&_input]:transition [&_input]:placeholder:text-white/20 [&_input:focus]:border-violet-400/70 [&_input:focus]:ring-4 [&_input:focus]:ring-violet-500/10 [&_label]:text-xs [&_label]:font-medium [&_label]:text-white/65">
-                        <CustomInputs
-                            control={form.control}
-                            name='email'
-                            label='Email'
-                            type="email"
-                            placeholder='you@example.com'
-                            autocomplete='email'
-                        />
-                        <CustomInputs
-                            control={form.control}
-                            name='password'
-                            label='Password'
-                            type="password"
-                            placeholder='Create a strong password'
-                            autocomplete='new-password'
-                        />
-                        <CustomInputs
-                            control={form.control}
-                            name='confirmPassword'
-                            label='Confirm Password'
-                            type="password"
-                            placeholder='Confirm your password'
-                            autocomplete='new-password'
-                        />
-                    </div>
-                </FieldGroup>
+                <fieldset disabled={SIGNUP_DISABLED} className='min-w-0 disabled:opacity-50'>
+                    <FieldGroup>
+                        <div className="flex flex-col gap-5 text-white [&_input]:h-12 [&_input]:rounded-xl [&_input]:border-white/10 [&_input]:bg-white/[0.045] [&_input]:px-4 [&_input]:text-sm [&_input]:text-white [&_input]:shadow-none [&_input]:outline-none [&_input]:transition [&_input]:placeholder:text-white/20 [&_input:focus]:border-violet-400/70 [&_input:focus]:ring-4 [&_input:focus]:ring-violet-500/10 [&_label]:text-xs [&_label]:font-medium [&_label]:text-white/65">
+                            <CustomInputs
+                                control={form.control}
+                                name='email'
+                                label='Email'
+                                type="email"
+                                placeholder='you@example.com'
+                                autocomplete='email'
+
+                            />
+                            <CustomInputs
+                                control={form.control}
+                                name='password'
+                                label='Password'
+                                type="password"
+                                placeholder='Create a strong password'
+                                autocomplete='new-password'
+
+                            />
+                            <CustomInputs
+                                control={form.control}
+                                name='confirmPassword'
+                                label='Confirm Password'
+                                type="password"
+                                placeholder='Confirm your password'
+                                autocomplete='new-password'
+
+                            />
+                        </div>
+                    </FieldGroup>
+                </fieldset>
 
                 <div className='mt-2 flex flex-col'>
                     {formError && (
@@ -105,7 +114,7 @@ export function SignupForm() {
                     )}
                     <button
                         type='submit'
-                        disabled={form.formState.isSubmitting}
+                        disabled={SIGNUP_DISABLED || form.formState.isSubmitting}
                         className='group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-500 px-5 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(124,58,237,0.28)] transition hover:-translate-y-0.5 hover:bg-violet-400 hover:shadow-[0_16px_42px_rgba(124,58,237,0.38)] disabled:pointer-events-none disabled:opacity-50'
                     >
                         {form.formState.isSubmitting ? (

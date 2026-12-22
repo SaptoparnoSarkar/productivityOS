@@ -44,7 +44,7 @@ export function SubjectList() {
   const visible =
     filter === "all" ? subjects : subjects.filter((s) => s.status === filter);
 
-  //Render states in order:
+
   if (loading) {
     return (
       <main className="mx-auto w-full max-w-7xl px-6 py-8">

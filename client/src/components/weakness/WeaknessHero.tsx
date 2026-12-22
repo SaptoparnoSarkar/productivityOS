@@ -49,8 +49,33 @@ export default function WeaknessHero() {
 
 
 
-    if (loading) return <div>Loading</div>;
-    if (error) return <div className="text-red-500">{error}</div>;
+    if (loading) {
+        return (
+            <main className="mx-auto w-full max-w-7xl px-6 py-8">
+                <div className="animate-pulse rounded-[30px] border border-white/[0.07] bg-white/2.5] p-9">
+                    <div className="h-3 w-28 rounded-full bg-white/10" />
+                    <div className="mt-5 h-12 w-2/5 rounded-xl bg-white/10" />
+                    <div className="mt-4 h-4 w-1/2 rounded-full bg-white/[0.07]" />
+                    <div className="mt-10 grid gap-3 sm:grid-cols-3">
+                        {[0, 1, 2].map((item) => (
+                            <div key={item} className="h-24 rounded-2xl bg-white/5" />
+                        ))}
+                    </div>
+                </div>
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="mx-auto grid min-h-[60vh] w-full max-w-7xl place-items-center px-6 py-8">
+                <div className="max-w-md rounded-2xl border border-red-400/20 bg-red-400/[0.07] p-6 text-center">
+                    <p className="font-semibold text-red-300">Weakness could not be loaded</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-500">{error}</p>
+                </div>
+            </main>
+        );
+    }
 
     return (
         <main className="mx-auto w-full max-w-7xl py-8 px-6">

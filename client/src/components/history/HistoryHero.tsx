@@ -75,10 +75,60 @@ export default function HistoryHero() {
         return () => { ignore = true };
     }, [month])
 
-    return (
-        <main className="mt-8 w-full">
+    if (loading) {
+        return (
+            <main className="mx-auto w-full max-w-7xl px-6 py-8">
+                <div className="animate-pulse rounded-[30px] border border-white/[0.07] bg-white/2.5] p-9">
+                    <div className="h-3 w-28 rounded-full bg-white/10" />
+                    <div className="mt-5 h-12 w-2/5 rounded-xl bg-white/10" />
+                    <div className="mt-4 h-4 w-1/2 rounded-full bg-white/[0.07]" />
+                    <div className="mt-10 grid gap-3 sm:grid-cols-3">
+                        {[0, 1, 2].map((item) => (
+                            <div key={item} className="h-24 rounded-2xl bg-white/5" />
+                        ))}
+                    </div>
+                </div>
+            </main>
+        );
+    }
 
-            <section className="flex flex-col gap-4 rounded-2xl border border-white/8 bg-white/2.5 p-4 sm:flex-row sm:items-center sm:justify-between">
+    if (error) {
+        return (
+            <main className="mx-auto grid min-h-[60vh] w-full max-w-7xl place-items-center px-6 py-8">
+                <div className="max-w-md rounded-2xl border border-red-400/20 bg-red-400/[0.07] p-6 text-center">
+                    <p className="font-semibold text-red-300">Stats could not be loaded</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-500">{error}</p>
+                </div>
+            </main>
+        );
+    }
+
+
+    return (
+        <main className="mx-auto w-full max-w-7xl px-6 py-8">
+
+            <section className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[var(--th-card,#111118)] p-7 shadow-2xl shadow-black/20 sm:p-9">
+                <div aria-hidden="true" className="absolute -right-24 -top-36 size-96 rounded-full bg-blue-500/12 blur-3xl" />
+                <div aria-hidden="true" className="absolute -left-24 bottom-0 size-72 rounded-full bg-violet-500/10 blur-3xl" />
+                <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_srgb,var(--color-white)_4.5%,transparent),transparent_38%)]" />
+
+                <div className="relative">
+                    <div className="mb-5 grid size-12 place-items-center rounded-2xl border border-blue-400/20 bg-blue-400/10 text-blue-300">
+                        <CalendarDays className="size-5" />
+                    </div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue-300/80">
+                        Progress archive
+                    </p>
+                    <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+                        Look back with clarity.
+                    </h1>
+                    <p className="mt-4 max-w-2xl text-base leading-7 text-slate-400">
+                        Review the days you showed up, understand where your time went, and use the pattern to shape what comes next.
+                    </p>
+                </div>
+            </section>
+
+            <section className="flex flex-col gap-4 mt-8 rounded-2xl border border-white/8 bg-white/2.5 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
                     <span className="grid size-10 place-items-center rounded-xl bg-blue-400/10 text-blue-300">
                         <CalendarDays className="size-4" />
@@ -109,10 +159,6 @@ export default function HistoryHero() {
                 </div>
             </section>
 
-
-
-            {loading && <p className="text-slate-400">Loading...</p>}
-            {error && <p className="text-red-500">{error}</p>}
             {isRightMonth && data && !loading && (
                 <div className="mt-6 flex flex-col gap-6">
                     <MonthSummary summary={data.summary} />

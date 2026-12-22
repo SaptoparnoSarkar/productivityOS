@@ -1,9 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowRight, Check, Focus, Orbit, Target, Trophy, Zap } from "lucide-react";
 import Link from "next/link";
 import { ProductPreview } from "./ProductPreview";
+import { StepVisual } from "./StepVisual";
+import { useRef, useState } from "react";
 
 
 
@@ -26,6 +28,34 @@ const features = [
         title: "Make progress Visible",
         description: "Earn XP, Build Streaks, and keep a record of wins that makes consistency feel rewarding."
     }
+];
+
+const steps = [
+    {
+        number: '01',
+        title: "Set the goal",
+        description: "Pick what you want to get good at and break it into milestones.",
+
+
+    },
+    {
+        number: '02',
+        title: 'Plan today',
+        description: 'Choose the few things that move it forward today',
+
+    },
+    {
+        number: '03',
+        title: 'Do the work',
+        description: 'Start a deep work session and stay in one lane',
+
+    },
+    {
+        number: '04',
+        title: 'Level up',
+        description: 'Finish, earn XP, keep your streak alive.',
+
+    }
 ]
 
 
@@ -44,9 +74,22 @@ const stats = [
 
 
 export default function LandingPage() {
+
+    const [active, setActive] = useState(0);
+    const stepsRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: stepsRef,
+        offset: ["start center", "end center"],
+    });
+    useMotionValueEvent(scrollYProgress, "change", (progress) => {
+        setActive(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
+    });
+
+
+
     const reduceMotion = useReducedMotion();
     return (
-        <main className="relative isolate text-white min-h-screen overflow-hidden bg-[#08070d]">
+        <main className="relative isolate text-white min-h-screen overflow-x-clip bg-[#08070d]">
             {/* Header Background */}
             <div className="pointer-events-none absolute inset-0 -z-10">
                 <div className="absolute left-1/2 -top-88 size-200 -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]" />
@@ -126,7 +169,7 @@ export default function LandingPage() {
                             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                         </Link>
                         <a
-                            href="#system"
+                            href="#how-it-works"
                             className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-6 py-3.5 text-sm font-medium text-white/65 hover:border-white/20 hover:bg-white/[0.07] hover:text-white not-last:transition"
                         >
                             See how it works
@@ -163,6 +206,55 @@ export default function LandingPage() {
                             <p className="mt-2 text-[11px] text-white/35 sm:text-xs">{value}</p>
                         </div>
                     ))}
+                </div>
+            </section>
+            {/* How it works section */}
+            <section
+                id="how-it-works"
+                className="mx-auto w-full max-w-7xl scroll-mt-8 px-5 py-24 sm:px-8 sm:py-32 lg:px-10"
+            >
+                <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">
+                        One loop.
+                    </p>
+                    <h2 className="mt-5 max-w-lg text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">
+                        How it works
+                    </h2>
+                    <p className="mt-6 max-w-md text-sm leading-7 text-white/45">
+                        4 simple steps to level up your productivity game.
+                    </p>
+                </div>
+
+                <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-20">
+                    <div ref={stepsRef} className="space-y-16 lg:space-y-0">
+                        {steps.map((step, i) => (
+                            <div
+                                key={step.number}
+                                className={`flex flex-col justify-center transition-opacity duration-300 lg:min-h-[50vh] ${i === active ? "" : "lg:opacity-35"}`}
+                            >
+                                <span className="font-mono text-xs text-violet-300">{step.number}</span>
+                                <h3 className="mt-3 text-2xl font-medium">{step.title}</h3>
+                                <p className="mt-2 max-w-md text-sm leading-6 text-white/45">{step.description}</p>
+                                <div className="mt-6 lg:hidden">
+                                    <StepVisual index={i} />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="hidden lg:sticky lg:top-[calc(50vh-10rem)] lg:block lg:self-start">
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={active}
+                                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -24 }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <StepVisual index={active} />
+                            </motion.div>
+                        </AnimatePresence>
+                    </div>
                 </div>
             </section>
 
