@@ -3,7 +3,7 @@ import type {
   CreateSubjectInput,
   UpdateSubjectInput,
 } from "../../schemas/subject.schema.js";
-import { ConflictError, NotFoundError } from "../../utils/errors.js";
+import { ValidationError } from "../../utils/errors.js";
 
 //Create Subject
 export async function dbCreateSubject(
@@ -117,10 +117,13 @@ export async function dbCompleteSubjectWithXp(
     await client.query("BEGIN");
 
     const updateSubject = await client.query(
-      `UPDATE subjects SET status='completed', updated_at = NOW() WHERE id=$1 AND user_id=$2 RETURNING *`,
+      `UPDATE subjects SET status='completed', updated_at = NOW() WHERE id=$1 AND user_id=$2 AND status='pending' RETURNING *`,
       [subjectId, userId],
     );
-    if (!updateSubject.rows[0]) throw new NotFoundError("Subject not found");
+
+    if (!updateSubject.rows[0]) {
+      throw new ValidationError("Subject already completed");
+    }
 
     const deactivated = await client.query(
       `UPDATE milestones m SET is_active = false, updated_at = NOW()

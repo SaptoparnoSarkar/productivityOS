@@ -96,10 +96,11 @@ export async function insertRefreshToken(
   return result.rows[0];
 }
 
-//Find Refresh Token
-export async function findRefreshToken(hashedToken: string) {
+//Claim a Refresh Token: revoke it and return it in one atomic statement,
+//so only one of several simultaneous requests can use it.
+export async function claimRefreshToken(hashedToken: string) {
   const result = await pool.query(
-    `SELECT * FROM refresh_tokens WHERE refresh_token_hash = $1 AND revoked = false AND expires_at > NOW()`,
+    `UPDATE refresh_tokens SET revoked = true WHERE refresh_token_hash = $1 AND revoked = false AND expires_at > NOW() RETURNING *`,
     [hashedToken],
   );
   return result.rows[0] || null;

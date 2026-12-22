@@ -7,7 +7,7 @@ import {
   completeVerification,
   findLatestVerificationCode,
   insertRefreshToken,
-  findRefreshToken,
+  claimRefreshToken,
   revokeRefreshToken,
 } from "../db/queries/auth.queries.js";
 import {
@@ -176,17 +176,14 @@ export async function resendVerificationCode(email: string) {
 }
 
 export async function refreshToken(refreshToken: string) {
-  //Hash Token & Look it up in DB
+  //Hash Token, then look it up and revoke it in one step
   const hashedToken = hashToken(refreshToken);
-  const tokenRecord = await findRefreshToken(hashedToken);
+  const tokenRecord = await claimRefreshToken(hashedToken);
 
   //If not found? Reject
   if (!tokenRecord) {
     throw new UnauthorizedError("Refresh Token Not Found");
   }
-  //Revoke the old Token
-  await revokeRefreshToken(hashedToken);
-
   //Generate new refresh token
   const rawToken = generateRefreshToken();
   const newRefreshToken = hashToken(rawToken);
