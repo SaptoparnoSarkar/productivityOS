@@ -30,7 +30,11 @@ import {
 } from "./workers/streakContract.worker.js";
 
 //Fastify Instance
-const fastify = Fastify({ logger: true });
+const fastify = Fastify({
+  logger: true,
+  // Addresses of the proxies in front of this server. Unset = trust none.
+  trustProxy: process.env.TRUST_PROXY || false,
+});
 
 const port = Number(process.env.PORT) || 4000;
 const host = "0.0.0.0";
