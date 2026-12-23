@@ -15,7 +15,7 @@ export function CustomInputs<T extends FieldValues>({
   placeholder,
   autocomplete,
   type = "text",
-  inputMode = "none",
+  inputMode,
   disabled = false,
   min,
   max,
