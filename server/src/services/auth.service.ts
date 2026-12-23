@@ -32,6 +32,10 @@ export async function signupUser(
   password: string,
   timezone: string,
 ) {
+  //To close up sign-up
+  if (process.env.SIGNUP_ENABLED !== "true") {
+    throw new ForbiddenError("Sign-up is closed temporarily. Use Demo Email");
+  }
   //Guard
   const existingUser = await findUserByEmail(email);
   if (existingUser) {
