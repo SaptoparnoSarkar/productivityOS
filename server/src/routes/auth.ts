@@ -68,7 +68,7 @@ export async function authRoutes(fastify: FastifyInstance) {
       if (!check.isAllowed && check.isExceeded) {
         return reply
           .status(429)
-          .send({ message: "Limit Exceeded. Try again later." });
+          .send({ message: "Too many attempts. Retry after sometime" });
       }
       const response = await verifyEmail(result.data.email, result.data.code);
 
@@ -84,14 +84,20 @@ export async function authRoutes(fastify: FastifyInstance) {
   );
 
   //Resend Code /auth/resend-code
-  fastify.post("/auth/resend-code", async (request, reply) => {
-    const result = resendCodeSchema.safeParse(request.body);
-    if (!result.success) {
-      return reply.status(400).send({ message: formatZodError(result.error) });
-    }
-    const response = await resendVerificationCode(result.data.email);
-    return reply.status(200).send({ message: response.message });
-  });
+  fastify.post(
+    "/auth/resend-code",
+    { config: { rateLimit: { max: 5, timeWindow: "5 mins" } } },
+    async (request, reply) => {
+      const result = resendCodeSchema.safeParse(request.body);
+      if (!result.success) {
+        return reply
+          .status(400)
+          .send({ message: formatZodError(result.error) });
+      }
+      const response = await resendVerificationCode(result.data.email);
+      return reply.status(200).send({ message: response.message });
+    },
+  );
 
   //Sign-in  /auth/signin
   fastify.post(
